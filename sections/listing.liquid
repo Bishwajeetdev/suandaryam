@@ -1,0 +1,29 @@
+{% assign list = collection %}{% if request.page_type == 'search' %}{% assign list = search %}{% endif %}
+<div class="wrap pad"><a href="{{ routes.root_url }}">Home</a> / {{ collection.title | default:'Search' }}
+{% if collection.image %}{% render 'img',image:collection.image,sizes:'90vw' %}{% endif %}<h1>{{ collection.title | default:'Search' }}</h1>
+{% if request.page_type == 'search' %}<form class="flex" action="{{ routes.search_url }}"><input aria-label="Keywords" name="q" value="{{ search.terms | escape }}"><button class="btn">Search</button></form>{% endif %}
+<div class="chips">{% for link in section.settings.siblings.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% else %}<a href="/collections/skin-care">Skin care</a><a href="/collections/hair-care">Hair care</a><a href="/collections/lip-care">Lip care</a>{% endfor %}</div>
+{% for f in list.filters %}{% assign label = f.label | downcase %}{% if label contains 'concern' or label contains 'ingredient' %}<h3>Shop by {{ label }}</h3><div class="chips">{% for v in f.values %}<a href="{% if v.active %}{{ v.url_to_remove }}{% else %}{{ v.url_to_add }}{% endif %}">{% if v.active %}✓ {% endif %}{{ v.label }}</a>{% endfor %}</div>{% endif %}{% endfor %}
+<form><div class="row sorting"><span>{{ collection.products_count | default:search.results_count }} results</span>{% if list.filters.size > 0 %}<button class="btn outline" type="button" data-open="filters">Filter</button>{% endif %}
+{% if search.terms %}<input type="hidden" name="q" value="{{ search.terms | escape }}">{% endif %}{% assign current = list.sort_by | default:list.default_sort_by %}
+<select name="sort_by" aria-label="Sort by">{% for opt in list.sort_options %}<option value="{{ opt.value }}"{% if current == opt.value %} selected{% endif %}>{{ opt.name }}</option>{% endfor %}</select></div>
+<dialog class="drawer" id="filters"><button type="button" data-close aria-label="Close">×</button><h2>Filters</h2>{% for f in list.filters %}<details open><summary>{{ f.label }}</summary>{% if f.type == 'price_range' %}<div class="flex"><input aria-label="Min price" placeholder="₹ Min" type="number" min="0" name="{{ f.min_value.param_name }}" value="{{ f.min_value.value | money_without_currency | replace:',','' }}"><input aria-label="Max price" placeholder="₹ Max" type="number" min="0" name="{{ f.max_value.param_name }}" value="{{ f.max_value.value | money_without_currency | replace:',','' }}"></div>{% else %}{% for v in f.values %}<label><input type="checkbox" name="{{ v.param_name }}" value="{{ v.value | escape }}"{% if v.active %} checked{% endif %}> {{ v.label }} ({{ v.count }})</label>{% endfor %}{% endif %}</details>{% endfor %}<button class="btn">View results</button></dialog></form>
+{% if collection %}{% paginate collection.products by 24 %}<div class="grid" data-grid>{% for p in collection.products %}{% if p.available %}{% render 'card',p:p %}{% endif %}{% endfor %}{% for p in collection.products %}{% unless p.available %}{% render 'card',p:p %}{% endunless %}{% else %}No products found.{% endfor %}</div>{% if paginate.next %}<a class="btn" data-next href="{{ paginate.next.url }}">Load more</a>{% endif %}{% endpaginate %}
+{% else %}{% paginate search.results by 24 %}<div class="grid">{% for p in search.results %}{% if p.object_type == 'product' %}{% render 'card',p:p %}{% else %}<a href="{{ p.url }}">{{ p.title }}</a>{% endif %}{% else %}No results. Try a different term.{% endfor %}</div>{{ paginate | default_pagination }}{% endpaginate %}{% endif %}</div>
+{% schema %}
+{
+  "name": "Listing",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "siblings",
+      "label": "Siblings"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Listing"
+    }
+  ]
+}
+{% endschema %}

@@ -74,3 +74,17 @@ for(let m of all('.module')){
  all('[data-move]',m).forEach(b=>b.onclick=()=>{let r=$('.rail',b.closest('[data-panel]'));r.scrollLeft+=b.dataset.move*(r.firstElementChild.offsetWidth+16)})
  let spend=$('[data-spend]',m);if(spend){spend.oninput=()=>all('[data-threshold]',m).forEach(t=>{let n=t.dataset.threshold-spend.value;$('strong',t).textContent=n>0?'Add '+money(n*100):'Unlocked'});spend.oninput()}
 }
+document.addEventListener('click',async e=>{
+ let b=e.target.closest('[data-thumb],[data-variant],[data-next]');if(!b)return
+ if(b.hasAttribute('data-thumb')){let r=$('.slides',b.closest('.gallery'));r.scrollLeft=r.clientWidth*b.dataset.thumb}
+ if(b.dataset.variant){let v=$('.buy select',b.closest('[data-item]'));v.value=b.dataset.variant;v.dispatchEvent(new Event('change',{bubbles:true}))}
+ if(b.hasAttribute('data-next')){e.preventDefault();try{let r=await fetch(b.href);if(!r.ok)throw Error();let doc=new DOMParser().parseFromString(await r.text(),'text/html'),g=$('[data-grid]');g.append(...$('[data-grid]',doc).children);g.append(...all('.sold',g));let n=$('[data-next]',doc);if(n)b.href=n.href;else b.remove();hearts()}catch{location.href=b.href}}
+})
+for(let s of all('.sorting select'))s.onchange=()=>s.form.requestSubmit()
+for(let s of all('.compare input'))s.oninput=()=>s.parentNode.style.setProperty('--cut',s.value+'%')
+if($('.stickybuy')){
+ let b=$('[data-sticky]'),v=$('.info select')
+ function sync(){let o=v.selectedOptions[0];b.textContent=(o.dataset.stock==='true'?'Add to cart':'Notify me')+' · '+money(o.dataset.price);b.onclick=()=>$('.info .buy button:not([hidden]).wide').click()}
+ v.addEventListener('change',sync);sync()
+ let m=$('[data-recommend]');fetch(m.dataset.recommend).then(r=>r.ok?r.text():'').then(s=>{m.innerHTML=s;hearts()}).catch(()=>{})
+}

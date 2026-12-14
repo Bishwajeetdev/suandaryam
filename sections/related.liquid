@@ -1,0 +1,12 @@
+{% if recommendations.products_count > 0 %}<h2>You may also like</h2><div class="grid">{% for p in recommendations.products %}{% render 'card',p:p %}{% endfor %}</div>{% endif %}
+{% schema %}
+{
+  "name": "Related",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Related"
+    }
+  ]
+}
+{% endschema %}

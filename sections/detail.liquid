@@ -1,0 +1,45 @@
+{% assign c = product.metafields.custom %}{% assign v = product.selected_or_first_available_variant %}
+<div class="wrap product" data-item><nav class="tabs anchors"><a href="#details">Details</a>{% if c.benefits != blank %}<a href="#benefits">Benefits</a>{% endif %}{% if c.ingredients != blank %}<a href="#ingredients">Ingredients</a>{% endif %}{% if section.blocks.size > 0 or product.metafields.reviews.rating != blank %}<a href="#reviews">Reviews</a>{% endif %}{% if c.kits != blank %}<a href="#kits">Kits</a>{% endif %}{% if c.faqs != blank %}<a href="#faqs">FAQs</a>{% endif %}</nav>
+<div class="split" id="details">{% render 'gallery' %}<div class="info"><div class="eye">{{ c.rank | escape }}</div><h1>{{ product.title }}</h1>{{ c.subtitle | escape }}
+{% if product.metafields.reviews.rating.value %}<a href="#reviews">★ {{ product.metafields.reviews.rating.value }} · {{ product.metafields.reviews.rating_count }} reviews</a>{% endif %}
+{% if c.study_note != blank and c.study != blank %}<div class="tile row">{% for s in c.study.value %}<div><h3>{{ s.title }}</h3>{{ s.body }}</div>{% endfor %}</div><small>{{ c.study_note }}</small>{% endif %}
+{% if c.sold_30 != blank %}<p>{{ c.sold_30 }} sold in the last 30 days</p>{% endif %}
+{% if c.benefits != blank %}<div class="chips" id="benefits">{% for t in c.benefits.value %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+{% if product.variants.size > 1 %}<div class="thumbs">{% for a in product.variants %}{% if a.image %}<button data-variant="{{ a.id }}" aria-label="{{ a.title | escape }}">{% render 'img',image:a.image %}</button>{% endif %}{% endfor %}</div>{% endif %}
+{% render 'buy',p:product,v:v,qty:true %}<button data-heart="{{ product.handle }}">{% render 'icon',name:'heart' %} Wishlist</button>
+{% if c.offer != blank %}<details><summary>See offer details</summary>{{ c.offer | metafield_tag }}</details>{% endif %}{% render 'offers' %}</div></div>
+{% if c.features != blank %}<h2>Why you'll love it</h2><div class="rail">{% for t in c.features.value %}<div class="tile">{% render 'img',image:t.image.value %}<h3>{{ t.title }}</h3>{{ t.body }}</div>{% endfor %}</div>{% endif %}
+{% if c.before != blank and c.after != blank %}<div class="compare">{% render 'img',image:c.before.value %}{% render 'img',image:c.after.value %}<input aria-label="Before and after" type="range" value="50"></div>{{ c.result_note }}{% endif %}
+{% render 'bundle',picks:c.regime.value,heading:'Build your regime',anchor:'regime',action:'Add regime to cart' %}
+{% if c.results != blank %}<h2>Real people. Real results.</h2>{% for r in c.results.value %}<div class="split">{% render 'img',image:r.image.value %}{% render 'img',image:r.after.value %}</div><blockquote>{{ r.title }} · {{ r.body }}</blockquote>{% endfor %}{% endif %}
+{% if c.pair_count != blank %}{{ c.pair_count }} chose this pairing{% endif %}{% render 'bundle',picks:c.kits.value,heading:'Shop the pair',anchor:'kits',action:'Add combo' %}
+{% if c.instructions != blank %}<h2>How to use</h2>{% render 'img',image:c.how_image.value %}{{ c.instructions | metafield_tag }}{% endif %}
+{% if c.ingredients != blank %}<details id="ingredients"><summary>Ingredients</summary>{{ c.ingredients | metafield_tag }}</details>{% endif %}
+{% if product.description != blank %}<details><summary>Read more about this product</summary>{{ product.description }}</details>{% endif %}
+<div class="chips">{% for t in c.trust.value %}<span>{{ t }}</span>{% endfor %}</div>
+{% render 'bundle',picks:c.boost.value,heading:'Boost your glow with',anchor:'boost',action:'Add set' %}
+{% render 'img',image:c.ratings_image.value %}
+<div id="reviews">{% if product.metafields.reviews.rating.value %}<h2>Ratings & reviews</h2>★ {{ product.metafields.reviews.rating.value }} ({{ product.metafields.reviews.rating_count }}){% endif %}{% for t in c.attributes.value %}<p>{{ t.title }} · {{ t.body }}</p>{% endfor %}{% for block in section.blocks %}{% render block %}{% endfor %}</div>
+{% if c.faqs != blank %}<h2 id="faqs">FAQs</h2>{% for f in c.faqs.value %}<details><summary>{{ f.title }}</summary>{{ f.body }}</details>{% endfor %}{% endif %}
+{% if c.comparison != blank %}<h2>Why Saundaryam</h2><table><tr><th>Feature</th><th>Saundaryam</th><th>Others</th></tr>{% for r in c.comparison.value %}<tr><td>{{ r.title }}</td><td>{{ r.body }}</td><td>{{ r.other }}</td></tr>{% endfor %}</table>{% endif %}
+<div class="chips">{% for t in c.promise.value %}<span>{{ t }}</span>{% endfor %}</div>
+{% if c.additional != blank %}<details><summary>Additional information</summary>{{ c.additional | metafield_tag }}</details>{% endif %}
+<div class="mobile stickybuy"><button class="btn wide" data-sticky>Add to cart</button></div>
+<div data-recommend="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&section_id=related&limit=4"></div></div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{
+  "name": "Detail",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Detail"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}
