@@ -1,0 +1,12 @@
+<div class="wrap page pad"><h1>Collections</h1><div class="grid">{% for c in collections %}<a href="{{ c.url }}">{% render 'img',image:c.image %}{{ c.title }}</a>{% endfor %}</div></div>
+{% schema %}
+{
+  "name": "Main List Collections",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Main List Collections"
+    }
+  ]
+}
+{% endschema %}

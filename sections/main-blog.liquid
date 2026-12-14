@@ -1,0 +1,12 @@
+<div class="wrap page pad"><h1>Beauty journal</h1>{% paginate blog.articles by 12 %}<div class="grid">{% for a in blog.articles %}<a href="{{ a.url }}">{% render 'img',image:a.image %}<h3>{{ a.title }}</h3>{{ a.excerpt }}</a>{% else %}No posts yet.{% endfor %}</div>{{ paginate | default_pagination }}{% endpaginate %}</div>
+{% schema %}
+{
+  "name": "Main Blog",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Main Blog"
+    }
+  ]
+}
+{% endschema %}

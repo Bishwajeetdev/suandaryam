@@ -1,0 +1,1 @@
+<div class="wrap page pad"><h1>Activate Account</h1>{% form 'activate_customer_password' %}{{ form.errors | default_errors }}<label>Password<input required type="password" name="customer[password]"></label><label>Password Confirmation<input required type="password" name="customer[password_confirmation]"></label><button class="btn">Continue</button>{% endform %}</div>

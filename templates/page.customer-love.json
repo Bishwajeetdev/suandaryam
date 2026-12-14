@@ -1,0 +1,72 @@
+{
+  "sections": {
+    "main": {
+      "type": "love",
+      "settings": {
+        "title": "Customer love",
+        "wall": true
+      },
+      "blocks": {
+        "b0": {
+          "type": "story",
+          "settings": {
+            "quote": "Saundaryam has become a regular part of my skincare routine. The products feel gentle, effective, and leave my skin looking fresh and beautifully radiant.",
+            "author": "Aarohi Sharma",
+            "category": "skin"
+          }
+        },
+        "b1": {
+          "type": "story",
+          "settings": {
+            "quote": "I absolutely loved my experience with Saundaryam. The products feel premium, work beautifully on my skin, and give me that fresh salon-like glow at home.",
+            "author": "Meera Kapoor",
+            "category": "skin"
+          }
+        },
+        "b2": {
+          "type": "story",
+          "settings": {
+            "quote": "I have been using Saundaryam skincare for some time now and really enjoy the results. My skin feels smoother, softer, and much more refreshed after every use.",
+            "author": "Riya Malhotra",
+            "category": "skin"
+          }
+        },
+        "b3": {
+          "type": "story",
+          "settings": {
+            "quote": "Saundaryam has made my skincare routine simple and enjoyable. I love the quality and texture of the products, especially the fresh and healthy-looking glow they leave.",
+            "author": "Kavya Verma",
+            "category": "skin"
+          }
+        },
+        "b4": {
+          "type": "story",
+          "settings": {
+            "quote": "The quality of Saundaryam products truly impressed me. They feel luxurious without being complicated, and my skin looks noticeably fresher and more polished after use.",
+            "author": "Nisha Agarwal",
+            "category": "skin"
+          }
+        },
+        "b5": {
+          "type": "story",
+          "settings": {
+            "quote": "I’m really happy with my Saundaryam experience. The products are easy to use, feel wonderful on the skin, and have become one of my favourite beauty essentials.",
+            "author": "Simran Mehta",
+            "category": "skin"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

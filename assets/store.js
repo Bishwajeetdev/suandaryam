@@ -88,3 +88,23 @@ if($('.stickybuy')){
  v.addEventListener('change',sync);sync()
  let m=$('[data-recommend]');fetch(m.dataset.recommend).then(r=>r.ok?r.text():'').then(s=>{m.innerHTML=s;hearts()}).catch(()=>{})
 }
+for(let c of all('[data-country]'))if(c.dataset.country)c.value=c.dataset.country
+for(let d of all('#early,#vote'))setTimeout(()=>{if(!sessionStorage.getItem('promo')&&!$('dialog[open]')){open(d.id);sessionStorage.setItem('promo',d.id)}},1000*Number(d.dataset.delay||25))
+const otp=$('#otp')
+$('#account').addEventListener('toggle',()=>{
+ let provider=window.SaundaryamAuth;if(!provider||otp.children.length)return
+ let phone,token,challenge
+ function stage(html,label,fn){
+ otp.innerHTML='<form>'+html+'<button class="btn wide">'+label+'</button></form>'
+ $('form',otp).onsubmit=async e=>{e.preventDefault();let b=e.submitter;b.disabled=true;try{await fn(Object.fromEntries(new FormData(e.target)))}catch(err){warn(err.message)}finally{b.disabled=false}}
+ }
+ async function send(){challenge=await provider.send(phone)
+ stage('<label>Four-digit code<input required name="code" pattern="[0-9]{4}" inputmode="numeric" autocomplete="one-time-code"></label><button type="button" id="resend" disabled>Resend in 30</button>','Verify',async data=>{
+ token=await provider.verify(challenge,data.code);clearInterval(timer)
+ stage('<h3>One last step</h3><label>Name<input required name="name"></label><label>Email<input type="email" required name="email"></label><label>Gender (optional)<input name="gender"></label>','Finish',async profile=>{await provider.finish(token,profile);location.reload()})
+ })
+ let b=$('#resend'),n=30,timer=setInterval(()=>{b.textContent=--n?'Resend in '+n:'Resend';if(!n){b.disabled=false;clearInterval(timer)}},1000)
+ b.onclick=()=>send().catch(e=>warn(e.message))
+ }
+ stage('<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>','Send code',data=>{phone=data.phone;return send()})
+})

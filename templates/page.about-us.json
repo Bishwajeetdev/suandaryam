@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {
+        "kind": "content"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

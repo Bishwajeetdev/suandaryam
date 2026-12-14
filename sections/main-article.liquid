@@ -1,0 +1,12 @@
+<div class="wrap page pad"><h1>{{ article.title }}</h1>{% render 'img',image:article.image %}{{ article.content }}</div>
+{% schema %}
+{
+  "name": "Main Article",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Main Article"
+    }
+  ]
+}
+{% endschema %}
