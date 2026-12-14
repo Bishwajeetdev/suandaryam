@@ -1,1 +1,1 @@
-{% for t in terms %}<a href="/search?q={{ t | url_encode }}">{{ t }}</a>{% endfor %}
+{% for t in terms %}<a href="{{ routes.search_url }}?q={{ t | url_encode }}">{{ t }}</a>{% endfor %}

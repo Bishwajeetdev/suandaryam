@@ -1,4 +1,4 @@
-{% if section.settings.image %}<a class="wrap campaign" href="{{ section.settings.link | default:routes.all_products_collection_url }}"><picture>{% if section.settings.mobile %}<source media="(max-width:680px)" srcset="{{ section.settings.mobile | image_url:width:800 }}">{% endif %}{% render 'img',image:section.settings.image,sizes:'90vw' %}</picture></a>{% endif %}{% if section.settings.ladder %}<div class="wrap">{% render 'offers' %}</div>{% endif %}
+{% if section.settings.image %}<a class="wrap campaign" href="{{ section.settings.link | default:routes.all_products_collection_url }}"><picture>{% if section.settings.mobile %}<source media="(max-width:680px)" srcset="{{ section.settings.mobile | image_url:width:800 }}">{% endif %}{% render 'img',image:section.settings.image,sizes:'90vw' %}</picture></a>{% endif %}{% if section.settings.ladder %}<div class="wrap">{% render 'offers',cart:cart,settings:settings %}</div>{% endif %}
 {% schema %}
 {
   "name": "Campaign",

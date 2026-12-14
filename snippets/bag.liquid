@@ -1,8 +1,8 @@
 <div data-size="{{ cart.item_count }}"><h2>Your cart</h2>
 {% assign goal = settings.delivery | times:100 %}{% assign diff = goal | minus:cart.total_price %}
 {% if goal > 0 %}{% if diff > 0 %}{% render 'money',value:diff %} to free delivery{% else %}Free delivery threshold reached{% endif %}<progress max="{{ goal }}" value="{{ cart.total_price | at_most:goal }}"></progress>{% endif %}
-{% render 'offers' %}
-{% if cart.item_count == 0 %}<p>Your bag is empty.</p><a class="btn" href="/collections/all">Start shopping →</a><p><a href="/collections/skin-care">Skin care</a> · <a href="/collections/hair-care">Hair care</a></p>{% else %}
+{% render 'offers',cart:cart,settings:settings %}
+{% if cart.item_count == 0 %}<p>Your bag is empty.</p><a class="btn" href="{{ routes.all_products_collection_url }}">Start shopping →</a><p><a href="{{ routes.collections_url }}/skin-care">Skin care</a> · <a href="{{ routes.collections_url }}/hair-care">Hair care</a></p>{% else %}
 {% for l in cart.items %}<div class="mini">{% render 'img',image:l.image %}<div><a href="{{ l.url }}">{{ l.title }}</a><div class="row"><div data-key="{{ l.key }}"><button data-change="{{ l.quantity | minus:1 }}">−</button> {{ l.quantity }} <button data-change="{{ l.quantity | plus:1 }}">+</button> <button data-change="0">Remove</button></div>{% render 'money',value:l.final_line_price %}</div></div></div>{% endfor %}
 <form action="{{ routes.cart_url }}" method="post"><label>Order note<textarea name="note">{{ cart.note | escape }}</textarea></label><div class="flex"><input name="discount" placeholder="Coupon code" aria-label="Coupon"><button type="button" data-code>Apply</button></div>
 {% for d in cart.cart_level_discount_applications %}<p>{{ d.title | escape }} applied</p>{% endfor %}

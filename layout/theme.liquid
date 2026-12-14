@@ -14,5 +14,5 @@
 <a class="skip" href="#main">Skip to content</a>
 {% section 'announcement' %}{% section 'header' %}
 <main id="main">{{ content_for_layout }}</main>
-{% section 'footer' %}{% render 'panels' %}
+{% section 'footer' %}{% render 'panels',settings:settings,cart:cart,routes:routes %}
 <div id="toast" role="status"></div></body></html>

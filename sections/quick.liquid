@@ -1,4 +1,4 @@
-<div data-item>{% render 'gallery' %}<h3><a href="{{ product.url }}">{{ product.title }}</a></h3>{% render 'buy',p:product,v:product.selected_or_first_available_variant,qty:true %}</div>
+<div data-item>{% render 'gallery',product:product %}<h3><a href="{{ product.url }}">{{ product.title }}</a></h3>{% render 'buy',p:product,v:product.selected_or_first_available_variant,qty:true %}</div>
 {% schema %}
 {
   "name": "Quick",

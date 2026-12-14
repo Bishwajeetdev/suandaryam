@@ -3,7 +3,7 @@ const open=id=>{let d=document.getElementById(id);if(!d.open)d.showModal();retur
 function warn(msg){let t=$('#toast');($('dialog[open]:last-of-type')||all('dialog[open]').at(-1)||document.body).append(t);t.textContent=msg;clearTimeout(t.timer);t.timer=setTimeout(()=>t.textContent='',3500)}
 async function api(path,data){let r=await fetch(root+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});let j=await r.json();if(!r.ok)throw Error(j.description||'Please try again');return j}
 async function cart(path,data,now=false){
- let note=$('#basket textarea')?.value
+ let note=($('.cartpage textarea')||$('#basket textarea'))?.value
  let r=await api('cart/'+path+'.js',{...data,sections:'bag'})
  if(now){location.assign(root+'checkout');return}
  let markup=r.sections?.bag||await fetch(root+'cart?section_id=bag').then(r=>r.text())
@@ -25,7 +25,7 @@ document.addEventListener('change',e=>{
  let f=s.form,v=s.selectedOptions[0].dataset,sold=v.stock!=='true'
  $('[data-price]',f).textContent=money(v.price);$('[data-mrp]',f).textContent=+v.mrp>+v.price?money(v.mrp):'';$('[data-off]',f).textContent=+v.mrp>+v.price?Math.floor(100-100*v.price/v.mrp)+'% off':''
  all('[data-add],[name=now]',f).forEach(b=>b.hidden=sold);$('[data-notify]',f).hidden=!sold
- if(v.img){let box=f.closest('[data-item]');let slide=$('[data-media="'+v.img+'"]',box);if(slide)slide.parentNode.scrollLeft=slide.offsetLeft;else if(v.url&&$('.photo img',box)){let img=$('.photo img',box);img.removeAttribute('srcset');img.src=v.url}}
+ if(f.closest('.info')){let u=new URL(location.href);u.searchParams.set('variant',s.value);if(u.protocol.startsWith('http'))history.replaceState({},'',u)} if(v.img){let box=f.closest('[data-item]');let slide=$('[data-media="'+v.img+'"]',box);if(slide)slide.parentNode.scrollLeft=slide.offsetLeft;else if(v.url&&$('.photo img',box)){let img=$('.photo img',box);img.removeAttribute('srcset');img.src=v.url}}
 })
 document.addEventListener('submit',async e=>{
  if(!e.target.matches('.buy'))return;e.preventDefault();let f=e.target,b=e.submitter;b.disabled=true
@@ -40,9 +40,9 @@ document.addEventListener('click',async e=>{
  if(d.heart){let a=stored();if(a.includes(d.heart)){a=a.filter(x=>x!==d.heart);b.closest('#saved .card')?.remove()}else a.push(d.heart);localStorage.setItem('sau-love',JSON.stringify(a));hearts()}
  if(d.step){let q=$('input',b.parentNode);q.value=Math.max(1,+q.value+Number(d.step))}
  if(d.notify){open('notify');$('#Stock [type=hidden][name="contact[body]"]').value='Restock request: '+d.notify+' variant '+b.form.elements.id.value}
- if(d.change)await cart('change',{id:b.parentNode.dataset.key,quantity:+d.change})
+ if(d.change){b.disabled=true;await cart('change',{id:b.parentNode.dataset.key,quantity:+d.change})}
  if(d.code!=null)await cart('update',{discount:b.form.elements.discount.value,note:b.form.elements.note.value})
- if(d.quick){let m=$('.mount',open('quick'));m.textContent='Loading…';m.innerHTML=await section(d.quick,'quick');hearts()}
+ if(d.quick){let m=$('.mount',open('quick'));m.textContent='Loading…';try{m.innerHTML=await section(d.quick,'quick');hearts()}catch{m.innerHTML='<a class=btn>Open product</a>';m.firstChild.href=d.quick}}
  if(d.zoom){let m=$('.mount',open('zoom'));m.replaceChildren(new Image());m.firstChild.src=d.zoom;m.firstChild.alt=b.querySelector('img').alt}
  if(d.group){b.disabled=true;await cart('add',{items:d.group.split(',').filter(Boolean).map(id=>({id:+id,quantity:1}))})}
  }catch(err){warn(err.message)}finally{b.disabled=false}
@@ -61,7 +61,7 @@ for(let s of all('[data-slider]')){
  function go(j){i=j;slides.forEach((x,k)=>x.hidden=k!==i);all('[data-dot]',s).forEach((x,k)=>x.setAttribute('aria-pressed',i===k))}
  all('[data-dot]',s).forEach((x,k)=>x.onclick=()=>go(k))
  let control=$('[data-pause]',s);control.onclick=()=>{pause=!pause;control.textContent=pause?'▷':'Ⅱ';control.setAttribute('aria-label',pause?'Play slideshow':'Pause slideshow')}
- if(pause)control.textContent='▷'
+ if(pause){control.textContent='▷';control.setAttribute('aria-label','Play slideshow')}
  setInterval(()=>{if(slides.length&&!pause&&!s.matches(':hover,:focus-within')&&!document.hidden)go((i+1)%slides.length)},7500)
  $('dialog',s).onclose=()=>$('video',s).pause()
 }
@@ -108,3 +108,8 @@ $('#account').addEventListener('toggle',()=>{
  }
  stage('<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>','Send code',data=>{phone=data.phone;return send()})
 })
+document.addEventListener('change',e=>{if(e.target.matches('textarea[name=note]')){let note=e.target.value;all('textarea[name=note]').forEach(t=>t.value=note);api('cart/update.js',{note}).catch(()=>warn('Could not save note. Please retry.'))}})
+document.addEventListener('click',e=>{let d=e.target;if(d.tagName==='DIALOG'){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})
+for(let g of all('.gallery .slides'))g.addEventListener('scroll',()=>all('video',g).forEach(v=>{if(Math.abs(v.parentElement.offsetLeft-g.scrollLeft)>g.clientWidth/2)v.pause()}))
+let initial=$('.info select');if(initial&&location.search.includes('variant='))initial.dispatchEvent(new Event('change',{bubbles:true}))
+for(let t of all('.nav details'))t.addEventListener('focusout',e=>{if(e.relatedTarget&&!t.contains(e.relatedTarget))t.open=false})

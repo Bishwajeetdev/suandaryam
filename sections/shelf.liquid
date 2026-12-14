@@ -1,5 +1,5 @@
 {% assign cfg = section.settings %}<div class="wrap pad module"><div class="heading"><div class="eye">{{ cfg.eye }}</div><h2>{{ cfg.title }}</h2></div><div class="tabs">{% for b in section.blocks %}<button data-tab="{{ forloop.index0 }}" aria-pressed="{{ forloop.first }}">{{ b.settings.label }}</button>{% endfor %}</div>
-{% for b in section.blocks %}{% assign c = b.settings.source %}{% if c != blank %}<div data-panel {% unless forloop.first %}hidden{% endunless %} {{ b.shopify_attributes }}><div class="row"><a href="{{ c.url }}">See all →</a><div><button data-move="-1" aria-label="Previous">←</button><button data-move="1" aria-label="Next">→</button></div></div><div class="rail">{% for p in c.products limit:8 %}{% render 'card',p:p %}{% endfor %}</div></div>{% endif %}{% endfor %}</div>
+{% for b in section.blocks %}{% assign c = b.settings.source %}<div data-panel {% unless forloop.first %}hidden{% endunless %} {{ b.shopify_attributes }}><div class="row"><a href="{{ c.url }}">See all →</a><div><button data-move="-1" aria-label="Previous">←</button><button data-move="1" aria-label="Next">→</button></div></div><div class="rail">{% assign picks = c.products %}{% if section.settings.newest %}{% assign picks = c.products | sort:'published_at' | reverse %}{% endif %}{% for p in picks limit:8 %}{% render 'card',p:p %}{% endfor %}</div></div>{% endfor %}</div>
 {% schema %}
 {
   "name": "Shelf",
@@ -13,6 +13,12 @@
       "type": "text",
       "id": "title",
       "label": "Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "newest",
+      "label": "Newest",
+      "default": false
     }
   ],
   "presets": [

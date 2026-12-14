@@ -519,7 +519,8 @@
     "new": {
       "type": "shelf",
       "settings": {
-        "title": "New arrivals"
+        "title": "New arrivals",
+        "newest": true
       },
       "blocks": {
         "b0": {
