@@ -55,3 +55,22 @@ input.oninput=()=>{clearTimeout(timer);let q=input.value.trim(),m=$('#results');
  m.innerHTML=[...r.products,...r.collections,...r.pages].map(x=>'<a class="mini" href="'+safe(x.url)+'">'+(x.image?'<img alt="" src="'+safe(x.image)+'">':'')+safe(x.title)+(x.price?' · '+money(x.price*100):'')+'</a>').join('')||'No matches'
  }catch{m.textContent='Press Search for full results.'}},250)}
 if($('#saved')){let a=stored();$('#saved').innerHTML=a.length?(await Promise.all(a.map(h=>section(root+'products/'+encodeURIComponent(h),'single').catch(()=>'')))).join(''):'Your wishlist is empty.';hearts()}
+
+for(let s of all('[data-slider]')){
+ let i=0,slides=all('.slide',s),pause=matchMedia('(prefers-reduced-motion:reduce)').matches
+ function go(j){i=j;slides.forEach((x,k)=>x.hidden=k!==i);all('[data-dot]',s).forEach((x,k)=>x.setAttribute('aria-pressed',i===k))}
+ all('[data-dot]',s).forEach((x,k)=>x.onclick=()=>go(k))
+ let control=$('[data-pause]',s);control.onclick=()=>{pause=!pause;control.textContent=pause?'▷':'Ⅱ';control.setAttribute('aria-label',pause?'Play slideshow':'Pause slideshow')}
+ if(pause)control.textContent='▷'
+ setInterval(()=>{if(slides.length&&!pause&&!s.matches(':hover,:focus-within')&&!document.hidden)go((i+1)%slides.length)},7500)
+ $('dialog',s).onclose=()=>$('video',s).pause()
+}
+for(let m of all('.module')){
+ all('[data-tab],[data-filter]',m).forEach(b=>b.onclick=()=>{
+ all('.tabs button',m).forEach(x=>x.setAttribute('aria-pressed',x===b))
+ if(b.dataset.tab)all('[data-panel]',m).forEach((p,i)=>p.hidden=i!==+b.dataset.tab)
+ else{all('[data-kind]',m).forEach(x=>x.hidden=!['all',x.dataset.kind].includes(b.dataset.filter));$('[data-empty]',m).hidden=!!$('[data-kind]:not([hidden])',m)}
+ })
+ all('[data-move]',m).forEach(b=>b.onclick=()=>{let r=$('.rail',b.closest('[data-panel]'));r.scrollLeft+=b.dataset.move*(r.firstElementChild.offsetWidth+16)})
+ let spend=$('[data-spend]',m);if(spend){spend.oninput=()=>all('[data-threshold]',m).forEach(t=>{let n=t.dataset.threshold-spend.value;$('strong',t).textContent=n>0?'Add '+money(n*100):'Unlocked'});spend.oninput()}
+}

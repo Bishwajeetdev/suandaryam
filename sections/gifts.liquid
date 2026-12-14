@@ -1,0 +1,41 @@
+{% assign show = false %}{% for b in section.blocks %}{% if b.settings.gift != blank %}{% assign show = true %}{% endif %}{% endfor %}{% if show %}{% assign cfg = section.settings %}<div class="wrap pad module"><div class="heading"><div class="eye">{{ cfg.eye }}</div><h2>{{ cfg.title }}</h2></div><label>Basket value in ₹<input type="number" min="0" data-spend value="{{ cart.total_price | divided_by:100 }}"></label><div class="rail">{% for b in section.blocks %}{% assign p = b.settings.gift %}{% if p != blank %}<div class="tile" data-threshold="{{ b.settings.amount }}">₹{{ b.settings.amount }} · {{ p.title }}<p>Gift value {% render 'money',value:p.price %}</p><strong></strong></div>{% endif %}{% endfor %}</div></div>{% endif %}
+{% schema %}
+{
+  "name": "Gifts",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eye",
+      "label": "Eye"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifts"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "gift",
+      "name": "Gift",
+      "settings": [
+        {
+          "type": "number",
+          "id": "amount",
+          "label": "Amount"
+        },
+        {
+          "type": "product",
+          "id": "gift",
+          "label": "Gift"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

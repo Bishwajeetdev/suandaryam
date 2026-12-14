@@ -1,0 +1,74 @@
+{% if section.blocks.size > 0 %}<div class="wrap services trust">{% for b in section.blocks %}<div {{ b.shopify_attributes }}>{% render 'icon',name:b.settings.icon %}{{ b.settings.label }}</div>{% endfor %}</div>{% endif %}
+{% schema %}
+{
+  "name": "Trust",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Trust"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "search",
+              "label": "Search"
+            },
+            {
+              "value": "user",
+              "label": "User"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "bag",
+              "label": "Bag"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "lock",
+              "label": "Lock"
+            },
+            {
+              "value": "return",
+              "label": "Return"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "menu",
+              "label": "Menu"
+            }
+          ],
+          "default": "search"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

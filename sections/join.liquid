@@ -1,0 +1,23 @@
+<div class="join"><div class="wrap"><img src="{{ 'brand4.jpg' | asset_url }}" width="220" height="220" alt="" loading="lazy"><div><div class="eye">{{ section.settings.eye }}</div><h2>{{ section.settings.title }}</h2></div>{% render 'newsletter',uid:section.id %}</div></div>
+{% schema %}
+{
+  "name": "Join",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eye",
+      "label": "Eye"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Join"
+    }
+  ]
+}
+{% endschema %}

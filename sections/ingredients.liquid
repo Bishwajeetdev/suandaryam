@@ -1,0 +1,56 @@
+{% assign cfg = section.settings %}<div class="wrap pad module"><div class="heading"><div class="eye">{{ cfg.eye }}</div><h2>{{ cfg.title }}</h2></div><div class="tabs">{% for b in section.blocks %}<button data-tab="{{ forloop.index0 }}" aria-pressed="{{ forloop.first }}">0{{ forloop.index }} {{ b.settings.label }}</button>{% endfor %}</div>{% for b in section.blocks %}{% assign s = b.settings %}<div data-panel class="split" {% unless forloop.first %}hidden{% endunless %}><div><h3>0{{ forloop.index }} / 0{{ section.blocks.size }}　{{ s.label }}</h3><p>{{ s.body }}</p><a class="more" href="/search?q={{ s.label | url_encode }}">Shop {{ s.label }} →</a>{% if s.image %}{% render 'img',image:s.image %}{% endif %}</div><div class="grid">{% if s.pick != blank %}{% render 'card',p:s.pick,qty:true %}{% endif %}{% if s.other != blank %}{% render 'card',p:s.other,qty:true %}{% endif %}</div></div>{% endfor %}</div>
+{% schema %}
+{
+  "name": "Ingredients",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eye",
+      "label": "Eye"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredients"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "active",
+      "name": "Active",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "body",
+          "label": "Body"
+        },
+        {
+          "type": "product",
+          "id": "pick",
+          "label": "Pick"
+        },
+        {
+          "type": "product",
+          "id": "other",
+          "label": "Other"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

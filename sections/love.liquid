@@ -1,0 +1,86 @@
+{% assign cfg = section.settings %}<div class="wrap pad module"><div class="heading"><div class="eye">{{ cfg.eye }}</div><h2>{{ cfg.title }}</h2></div><div class="tabs">{% assign groups = 'All,Skin,Hair,Lip' | split:',' %}{% for g in groups %}<button data-filter="{{ g | downcase }}" aria-pressed="{{ forloop.first }}">{{ g }}</button>{% endfor %}</div><div class="{% if cfg.wall %}masonry{% else %}rail{% endif %}">{% for b in section.blocks %}<article class="tile" data-kind="{{ b.settings.category }}"><h3>{{ b.settings.title }}</h3>“{{ b.settings.quote }}”<p><b>{{ b.settings.author }}</b> {{ b.settings.city }}</p>{% if b.settings.pick != blank %}{% render 'card',p:b.settings.pick %}{% endif %}</article>{% endfor %}</div><p hidden data-empty>No stories in this category yet.</p>{% unless cfg.wall %}<a class="more" href="/pages/customer-love">Hear from our community →</a>{% endunless %}</div>
+{% schema %}
+{
+  "name": "Love",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eye",
+      "label": "Eye"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "wall",
+      "label": "Wall",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Love"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author"
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City"
+        },
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "options": [
+            {
+              "value": "general",
+              "label": "General"
+            },
+            {
+              "value": "skin",
+              "label": "Skin"
+            },
+            {
+              "value": "hair",
+              "label": "Hair"
+            },
+            {
+              "value": "lip",
+              "label": "Lip"
+            }
+          ],
+          "default": "general"
+        },
+        {
+          "type": "product",
+          "id": "pick",
+          "label": "Pick"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

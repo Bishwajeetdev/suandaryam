@@ -1,0 +1,47 @@
+{% if section.blocks.size > 0 %}{% assign cfg = section.settings %}<div class="wrap pad module"><div class="heading"><div class="eye">{{ cfg.eye }}</div><h2>{{ cfg.title }}</h2></div><div class="promise">{% render 'img',image:cfg.image %}{% for b in section.blocks %}<div class="tile"><h3>{{ b.settings.label }}</h3>{{ b.settings.body }}</div>{% endfor %}</div></div>{% endif %}
+{% schema %}
+{
+  "name": "Promise",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eye",
+      "label": "Eye"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promise"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "body",
+          "label": "Body"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

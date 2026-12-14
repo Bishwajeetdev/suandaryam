@@ -1,0 +1,81 @@
+{% assign cfg = section.settings %}<div class="wrap pad module"><div class="heading"><div class="eye">{{ cfg.eye }}</div><h2>{{ cfg.title }}</h2></div>{% if cfg.banner %}{% render 'img',image:cfg.banner,sizes:'90vw' %}{% endif %}<div class="tiles {{ cfg.shape }}">{% for b in section.blocks %}{% assign s = b.settings %}<a href="{{ s.link }}" {{ b.shopify_attributes }}>{% if s.image %}{% render 'img',image:s.image %}{% elsif s.asset != blank %}<img src="{{ s.asset | asset_url }}" loading="lazy" alt="" width="300" height="300">{% endif %}<b>{{ s.label }}</b><span>Explore ↗</span></a>{% endfor %}</div>{% if cfg.link %}<a class="more" href="{{ cfg.link }}">View all products →</a>{% endif %}</div>
+{% schema %}
+{
+  "name": "Discover",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eye",
+      "label": "Eye"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "Shape",
+      "options": [
+        {
+          "value": "circle",
+          "label": "Circle"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        }
+      ],
+      "default": "circle"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner",
+      "label": "Banner"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discover"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Asset"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

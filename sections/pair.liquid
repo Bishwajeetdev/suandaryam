@@ -1,0 +1,41 @@
+{% assign cfg = section.settings %}<div class="wrap pad module"><div class="heading"><div class="eye">{{ cfg.eye }}</div><h2>{{ cfg.title }}</h2></div><div class="rail">{% for b in section.blocks %}{% assign a = b.settings.first %}{% assign z = b.settings.second %}{% if a != blank and z != blank %}<div>{% render 'card',p:a %}{% render 'card',p:z %}{% assign cost = a.selected_or_first_available_variant.price | plus:z.selected_or_first_available_variant.price %}Both for {% render 'money',value:cost %}{% if a.available and z.available %}<button class="btn wide" data-group="{{ a.selected_or_first_available_variant.id }},{{ z.selected_or_first_available_variant.id }}">Add both to cart</button>{% endif %}</div>{% elsif a != blank %}{% render 'card',p:a %}{% endif %}{% endfor %}</div></div>
+{% schema %}
+{
+  "name": "Pair",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eye",
+      "label": "Eye"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pair"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pair",
+      "name": "Pair",
+      "settings": [
+        {
+          "type": "product",
+          "id": "first",
+          "label": "First"
+        },
+        {
+          "type": "product",
+          "id": "second",
+          "label": "Second"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

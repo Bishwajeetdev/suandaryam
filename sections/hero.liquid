@@ -1,0 +1,77 @@
+<div class="hero" data-slider>{% for b in section.blocks %}{% assign s = b.settings %}<div class="slide" {{ b.shopify_attributes }} {% unless forloop.first %}hidden{% endunless %}>
+<picture>{% if s.mobile %}<source media="(max-width:680px)" srcset="{{ s.mobile | image_url:width:800 }}">{% endif %}{% if s.image %}{% render 'img',image:s.image,sizes:'60vw',loading:'eager' %}{% else %}<img width="1100" height="1100" src="{{ s.asset | asset_url }}" alt="{{ s.label | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>{% endif %}</picture>
+<div class="wrap"><div class="copy"><div class="eye"><i></i>{{ s.eye }}</div><h1>{{ s.title }}<br><em>{{ s.accent }}</em></h1><p>{{ s.body }}</p><div class="flex"><a class="btn" href="{{ s.link }}">{{ s.label }} <span>→</span></a>{% if s.watch %}<button data-open="film" class="watch"><span>▷</span> Watch video</button>{% endif %}</div></div></div></div>{% endfor %}
+<div class="dots">{% for b in section.blocks %}<button data-dot="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}" aria-pressed="{{ forloop.first }}"></button>{% endfor %}<button data-pause aria-label="Pause slideshow">Ⅱ</button></div>
+<dialog id="film" aria-label="Toner video"><button data-close>Close ×</button><video controls playsinline preload="none" src="{{ 'toner.mp4' | asset_url }}"></video></dialog></div>
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "eye",
+          "label": "Eye"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "accent",
+          "label": "Accent"
+        },
+        {
+          "type": "text",
+          "id": "body",
+          "label": "Body"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile",
+          "label": "Mobile"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Asset",
+          "default": "brand4.jpg"
+        },
+        {
+          "type": "checkbox",
+          "id": "watch",
+          "label": "Watch",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

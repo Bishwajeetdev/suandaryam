@@ -1,0 +1,768 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "slide",
+          "settings": {
+            "eye": "The daily ritual",
+            "title": "Beauty, rooted",
+            "accent": "in nature.",
+            "body": "Discover skin, hair and body care made for the rhythm of your everyday.",
+            "label": "Explore skincare",
+            "link": "/collections/skin-care",
+            "asset": "brand4.jpg",
+            "watch": true
+          }
+        },
+        "b1": {
+          "type": "slide",
+          "settings": {
+            "eye": "Hair care",
+            "title": "From root",
+            "accent": "to ritual.",
+            "body": "Explore tonics, shampoos and masks for your hair routine.",
+            "label": "Shop hair care",
+            "link": "/collections/hair-care",
+            "asset": "brand22.jpg",
+            "watch": false
+          }
+        },
+        "b2": {
+          "type": "slide",
+          "settings": {
+            "eye": "The pair edit",
+            "title": "Two steps,",
+            "accent": "one ritual.",
+            "body": "Explore face wash and sun gel pairings.",
+            "label": "Discover combos",
+            "link": "/collections/combo",
+            "asset": "brand60.jpg",
+            "watch": false
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "trust": {
+      "type": "trust",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "point",
+          "settings": {
+            "icon": "leaf",
+            "label": "Skin, hair & body care"
+          }
+        },
+        "b1": {
+          "type": "point",
+          "settings": {
+            "icon": "truck",
+            "label": "Free shipping over ₹1,000"
+          }
+        },
+        "b2": {
+          "type": "point",
+          "settings": {
+            "icon": "return",
+            "label": "Returns & exchanges"
+          }
+        },
+        "b3": {
+          "type": "point",
+          "settings": {
+            "icon": "chat",
+            "label": "Customer support"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "categories": {
+      "type": "discover",
+      "settings": {
+        "title": "Shop by category",
+        "eye": "Explore the range",
+        "shape": "circle",
+        "link": "/collections/all"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Skin Care",
+            "link": "/collections/skin-care",
+            "asset": "brand110.jpg"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Face Body Care",
+            "link": "/collections/face-body-care",
+            "asset": "brand111.jpg"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Hair Care",
+            "link": "/collections/hair-care",
+            "asset": "brand113.jpg"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "label": "Lip Care",
+            "link": "/collections/lip-care",
+            "asset": "brand112.jpg"
+          }
+        },
+        "b4": {
+          "type": "tile",
+          "settings": {
+            "label": "Combo",
+            "link": "/collections/combo",
+            "asset": "brand60.jpg"
+          }
+        },
+        "b5": {
+          "type": "tile",
+          "settings": {
+            "label": "Best Sellers",
+            "link": "/collections/best-sellers",
+            "asset": "brand100.jpg"
+          }
+        },
+        "b6": {
+          "type": "tile",
+          "settings": {
+            "label": "Facial Kit",
+            "link": "/collections/facial-kit",
+            "asset": "brand31.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "trend": {
+      "type": "shelf",
+      "settings": {
+        "title": "Trending now"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tab",
+          "settings": {
+            "label": "Best Sellers",
+            "source": "best-sellers"
+          }
+        },
+        "b1": {
+          "type": "tab",
+          "settings": {
+            "label": "Skin Care",
+            "source": "skin-care"
+          }
+        },
+        "b2": {
+          "type": "tab",
+          "settings": {
+            "label": "Hair Care",
+            "source": "hair-care"
+          }
+        },
+        "b3": {
+          "type": "tab",
+          "settings": {
+            "label": "Lip Care",
+            "source": "lip-care"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "price": {
+      "type": "discover",
+      "settings": {
+        "title": "Curated value picks",
+        "eye": "Explore the range",
+        "shape": "square",
+        "link": "/collections/all"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹499",
+            "link": "/collections/all?filter.v.price.lte=499",
+            "asset": "brand100.jpg"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹799",
+            "link": "/collections/all?filter.v.price.lte=799",
+            "asset": "brand50.jpg"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Under ₹999",
+            "link": "/collections/all?filter.v.price.lte=999",
+            "asset": "brand61.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "season": {
+      "type": "shelf",
+      "settings": {
+        "title": "Seasonal edit"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tab",
+          "settings": {
+            "label": "Skin Care",
+            "source": "skin-care"
+          }
+        }
+      },
+      "block_order": [
+        "b0"
+      ]
+    },
+    "pairs": {
+      "type": "pair",
+      "settings": {
+        "title": "Pick a pair",
+        "eye": "Face wash + SPF 50"
+      },
+      "blocks": {
+        "b0": {
+          "type": "pair",
+          "settings": {
+            "first": "salicylic-acid-spf-50-acne-care-combo-salicylic-acid-face-wash-sun-gel-moisturizer"
+          }
+        },
+        "b1": {
+          "type": "pair",
+          "settings": {
+            "first": "niacinamide-rice-water-glow-combo-niacinamide-rice-water-face-wash-spf-50-sun-gel-moisturizer"
+          }
+        },
+        "b2": {
+          "type": "pair",
+          "settings": {
+            "first": "glutathione-kojic-acid-brightening-combo-glutathione-kojic-acid-face-wash-spf-50-sun-gel-moisturizer"
+          }
+        },
+        "b3": {
+          "type": "pair",
+          "settings": {
+            "first": "acne-defense-sun-protection-skincare-combo-2-salicylic-acid-face-wash-spf-50-sun-gel-moisturizer"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "deals": {
+      "type": "campaign",
+      "settings": {
+        "ladder": true
+      }
+    },
+    "freebies": {
+      "type": "campaign",
+      "settings": {}
+    },
+    "skin": {
+      "type": "discover",
+      "settings": {
+        "title": "Skin care",
+        "eye": "Explore the range",
+        "shape": "portrait",
+        "link": "/collections/skin-care"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Face Cream",
+            "link": "/collections/face-cream",
+            "asset": "brand110.jpg"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Face Mask",
+            "link": "/collections/face-mask",
+            "asset": "brand31.jpg"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Face Moisturizer",
+            "link": "/collections/face-moisturizer",
+            "asset": "brand60.jpg"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "label": "Face Pack",
+            "link": "/collections/face-pack",
+            "asset": "brand111.jpg"
+          }
+        },
+        "b4": {
+          "type": "tile",
+          "settings": {
+            "label": "Face Scrub",
+            "link": "/collections/face-scrub",
+            "asset": "brand61.jpg"
+          }
+        },
+        "b5": {
+          "type": "tile",
+          "settings": {
+            "label": "Face Wash",
+            "link": "/collections/face-wash",
+            "asset": "brand72.jpg"
+          }
+        },
+        "b6": {
+          "type": "tile",
+          "settings": {
+            "label": "Toner",
+            "link": "/collections/toner",
+            "asset": "brand4.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "hair": {
+      "type": "discover",
+      "settings": {
+        "title": "Hair care",
+        "eye": "Explore the range",
+        "shape": "circle",
+        "link": "/collections/hair-care"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Hair Mask",
+            "link": "/collections/hair-mask",
+            "asset": "brand113.jpg"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Hair Shampoo",
+            "link": "/collections/hair-shampoo",
+            "asset": "brand22.jpg"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "label": "Hair Spa",
+            "link": "/collections/hair-spa",
+            "asset": "brand50.jpg"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "label": "Hair Tonic",
+            "link": "/collections/hair-tonic",
+            "asset": "brand113.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "lip": {
+      "type": "discover",
+      "settings": {
+        "title": "Lip care",
+        "eye": "Explore the range",
+        "shape": "circle",
+        "link": "/collections/lip-care"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tile",
+          "settings": {
+            "label": "Lip Moisturizer",
+            "link": "/collections/lip-moisturizer",
+            "asset": "brand112.jpg"
+          }
+        },
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "label": "Lip Scrub",
+            "link": "/collections/lip-scrub",
+            "asset": "brand112.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ]
+    },
+    "gifts": {
+      "type": "gifts",
+      "settings": {
+        "title": "Calculate your gifts"
+      },
+      "blocks": {
+        "b0": {
+          "type": "gift",
+          "settings": {
+            "amount": 699
+          }
+        },
+        "b1": {
+          "type": "gift",
+          "settings": {
+            "amount": 999
+          }
+        },
+        "b2": {
+          "type": "gift",
+          "settings": {
+            "amount": 1499
+          }
+        },
+        "b3": {
+          "type": "gift",
+          "settings": {
+            "amount": 1899
+          }
+        },
+        "b4": {
+          "type": "gift",
+          "settings": {
+            "amount": 2399
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "new": {
+      "type": "shelf",
+      "settings": {
+        "title": "New arrivals"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tab",
+          "settings": {
+            "label": "All",
+            "source": "all"
+          }
+        },
+        "b1": {
+          "type": "tab",
+          "settings": {
+            "label": "Skin Care",
+            "source": "skin-care"
+          }
+        },
+        "b2": {
+          "type": "tab",
+          "settings": {
+            "label": "Hair Care",
+            "source": "hair-care"
+          }
+        },
+        "b3": {
+          "type": "tab",
+          "settings": {
+            "label": "Lip Care",
+            "source": "lip-care"
+          }
+        },
+        "b4": {
+          "type": "tab",
+          "settings": {
+            "label": "Face Body Care",
+            "source": "face-body-care"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "sets": {
+      "type": "shelf",
+      "settings": {
+        "title": "Save with sets"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tab",
+          "settings": {
+            "label": "Combo",
+            "source": "combo"
+          }
+        }
+      },
+      "block_order": [
+        "b0"
+      ]
+    },
+    "featured": {
+      "type": "shelf",
+      "settings": {
+        "title": "Lip care essentials"
+      },
+      "blocks": {
+        "b0": {
+          "type": "tab",
+          "settings": {
+            "label": "Lip Care",
+            "source": "lip-care"
+          }
+        }
+      },
+      "block_order": [
+        "b0"
+      ]
+    },
+    "ingredients": {
+      "type": "ingredients",
+      "settings": {
+        "title": "Ingredient explorer"
+      },
+      "blocks": {
+        "b0": {
+          "type": "active",
+          "settings": {
+            "label": "Salicylic acid",
+            "pick": "2-salicylic-acid-toner",
+            "other": "salicylic-acid-spf-50-acne-care-combo-salicylic-acid-face-wash-sun-gel-moisturizer",
+            "body": "Explore Salicylic acid in toners and cleansing pairs."
+          }
+        },
+        "b1": {
+          "type": "active",
+          "settings": {
+            "label": "Niacinamide",
+            "pick": "niacinamide-rice-water-glow-combo-niacinamide-rice-water-face-wash-spf-50-sun-gel-moisturizer",
+            "other": "niacinamide-rice-water-glow-duo-face-wash-toner-combo",
+            "body": "Explore Niacinamide in daily skincare duos."
+          }
+        },
+        "b2": {
+          "type": "active",
+          "settings": {
+            "label": "Rice water",
+            "pick": "niacinamide-rice-water-glow-duo-face-wash-toner-combo",
+            "other": "niacinamide-rice-water-glow-combo-niacinamide-rice-water-face-wash-spf-50-sun-gel-moisturizer",
+            "body": "Explore Rice water in face wash pairings."
+          }
+        },
+        "b3": {
+          "type": "active",
+          "settings": {
+            "label": "Kojic acid",
+            "pick": "glutathione-kojic-acid-brightening-combo-glutathione-kojic-acid-face-wash-spf-50-sun-gel-moisturizer",
+            "other": "glutathione-kojic-acid-face-wash-and-toner-combo-brightening-skincare-duo",
+            "body": "Explore Kojic acid in brightening routines."
+          }
+        },
+        "b4": {
+          "type": "active",
+          "settings": {
+            "label": "Vitamin C",
+            "pick": "vitamin-c-facial-serum-brightening-hydrating-glow-serum",
+            "other": "vitamin-c-instant-glow-facial-kit-spf-50-sun-gel-moisturizer-combo",
+            "body": "Explore Vitamin C in serums and facial kits."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "promise": {
+      "type": "promise",
+      "settings": {}
+    },
+    "love": {
+      "type": "love",
+      "settings": {
+        "title": "Customer love"
+      },
+      "blocks": {
+        "b0": {
+          "type": "story",
+          "settings": {
+            "quote": "Saundaryam has become a regular part of my skincare routine. The products feel gentle, effective, and leave my skin looking fresh and beautifully radiant.",
+            "author": "Aarohi Sharma",
+            "category": "skin"
+          }
+        },
+        "b1": {
+          "type": "story",
+          "settings": {
+            "quote": "I absolutely loved my experience with Saundaryam. The products feel premium, work beautifully on my skin, and give me that fresh salon-like glow at home.",
+            "author": "Meera Kapoor",
+            "category": "skin"
+          }
+        },
+        "b2": {
+          "type": "story",
+          "settings": {
+            "quote": "I have been using Saundaryam skincare for some time now and really enjoy the results. My skin feels smoother, softer, and much more refreshed after every use.",
+            "author": "Riya Malhotra",
+            "category": "skin"
+          }
+        },
+        "b3": {
+          "type": "story",
+          "settings": {
+            "quote": "Saundaryam has made my skincare routine simple and enjoyable. I love the quality and texture of the products, especially the fresh and healthy-looking glow they leave.",
+            "author": "Kavya Verma",
+            "category": "skin"
+          }
+        },
+        "b4": {
+          "type": "story",
+          "settings": {
+            "quote": "The quality of Saundaryam products truly impressed me. They feel luxurious without being complicated, and my skin looks noticeably fresher and more polished after use.",
+            "author": "Nisha Agarwal",
+            "category": "skin"
+          }
+        },
+        "b5": {
+          "type": "story",
+          "settings": {
+            "quote": "I’m really happy with my Saundaryam experience. The products are easy to use, feel wonderful on the skin, and have become one of my favourite beauty essentials.",
+            "author": "Simran Mehta",
+            "category": "skin"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "community": {
+      "type": "campaign",
+      "settings": {}
+    },
+    "join": {
+      "type": "join",
+      "settings": {
+        "title": "Join the Saundaryam circle",
+        "eye": "New launches & offers"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "categories",
+    "trend",
+    "price",
+    "season",
+    "pairs",
+    "deals",
+    "freebies",
+    "skin",
+    "hair",
+    "lip",
+    "gifts",
+    "new",
+    "sets",
+    "featured",
+    "ingredients",
+    "promise",
+    "love",
+    "community",
+    "join"
+  ]
+}
