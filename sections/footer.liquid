@@ -1,4 +1,47 @@
-<div class="services wrap"><a href="/pages/shipping-policy">{% render 'icon',name:'truck' %} Free shipping over ₹1,000</a><a href="/pages/faq">{% render 'icon',name:'lock' %} Payment options</a><a href="/pages/return-amp-exchange-policy">{% render 'icon',name:'return' %} Returns & exchanges</a><a href="/pages/contact">{% render 'icon',name:'chat' %} Customer support</a></div><footer><div class="wrap grid pad"><div><a class="foot-mark" href="{{ routes.root_url }}"><img src="{{ 'brand121.png' | asset_url }}" width="50" height="50" alt="">Saundaryam</a><p>{{ section.settings.about }}</p>{% if settings.instagram %}<a href="{{ settings.instagram }}">Instagram ↗</a>{% endif %}{% if settings.facebook %}<a href="{{ settings.facebook }}">Facebook ↗</a>{% endif %}</div><div><strong>Information</strong>{% render 'links' %}</div><div><strong>Important links</strong><a href="/pages/shipping-policy">Shipping</a><a href="/pages/return-amp-exchange-policy">Returns & exchanges</a><a href="/pages/privacy-policy">Privacy</a><a href="/pages/terms-amp-conditions">Terms & conditions</a>{% if shop.refund_policy != blank %}<a href="{{ shop.refund_policy.url }}">Refunds</a>{% endif %}<a href="/blogs/news">Beauty journal</a></div><div><a class="foot-perk" href="/pages/b2b-query">{% render 'icon',name:'chat' %}<span><small>FOR PROFESSIONALS</small><br>Salon & B2B enquiries</span> ↗</a><h3>Stay in touch</h3>{% render 'newsletter',uid:'FooterEmail' %}{% if settings.download %}<a href="{{ settings.download }}">Get the app</a>{% endif %}{% for pay in shop.enabled_payment_types %}{{ pay | payment_type_svg_tag }}{% endfor %}</div></div><div class="bar">© {{ 'now' | date:'%Y' }} {{ shop.name }}　<a href="/pages/privacy-policy">Privacy</a>　<a href="/pages/terms-amp-conditions">Terms</a></div></footer>
+<div class="services wrap"><a href="/pages/shipping-policy">{% render 'icon',name:'truck' %} Free shipping over ₹1,000</a><a href="/pages/faq">{% render 'icon',name:'lock' %} Payment options</a><a href="/pages/return-amp-exchange-policy">{% render 'icon',name:'return' %} Returns & exchanges</a><a href="/pages/contact">{% render 'icon',name:'chat' %} Customer support</a></div><footer class="atelier">
+  <div class="wrap">
+    <div class="invitation">
+      <div><div class="eye">The Saundaryam letter</div><h2>A little time for you.</h2><p>Get new arrivals, routine ideas and special offers in your inbox.</p></div>
+      <div>{% render 'newsletter',uid:'FooterEmail' %}<small>Subscribe to Saundaryam emails. Unsubscribe at any time.</small></div>
+    </div>
+    <div class="directory">
+      <div class="signature">
+        <a href="{{ routes.root_url }}" class="foot-mark"><img loading="lazy" width="48" height="48" src="{{ 'brand121.png' | asset_url }}" alt="">Saundaryam</a>
+        <p>{{ section.settings.about | escape }}</p>
+        <div class="social">
+          {% if settings.instagram != blank %}<a href="{{ settings.instagram }}" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8"/></svg></a>{% endif %}
+          {% if settings.facebook != blank %}<a href="{{ settings.facebook }}" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 22V13H17L18 9H14V7Q14 5 16 5H18V2H15Q10 2 10 7V9H7V13H10V22Z"/></svg></a>{% endif %}
+        </div>
+      </div>
+      <nav aria-label="Shop collections"><strong>Shop</strong>
+        <a href="{{ routes.collections_url }}/best-sellers">Best sellers</a>
+        <a href="{{ routes.collections_url }}/skin-care">Skin care</a>
+        <a href="{{ routes.collections_url }}/hair-care">Hair care</a>
+        <a href="{{ routes.collections_url }}/lip-care">Lip care</a>
+        <a href="{{ routes.collections_url }}/combo">Sets & duos</a>
+        <a href="{{ routes.all_products_collection_url }}">All products</a>
+      </nav>
+      <nav aria-label="Customer support"><strong>Customer care</strong>
+        <a href="/pages/track-order">Track order</a><a href="/pages/contact">Contact us</a><a href="/pages/faq">FAQs</a>
+        <a href="/pages/shipping-policy">Shipping</a><a href="/pages/return-amp-exchange-policy">Returns & exchanges</a>
+        {% if shop.refund_policy != blank %}<a href="{{ shop.refund_policy.url }}">Refund policy</a>{% endif %}
+      </nav>
+      <nav aria-label="About the brand"><strong>Discover</strong>
+        <a href="/pages/about-us">Our story</a><a href="/pages/customer-love">Customer love</a><a href="/blogs/news">Beauty journal</a>
+        {% if pages['store-locator'] != blank %}<a href="/pages/store-locator">Store locator</a>{% endif %}
+        {% if pages.careers != blank %}<a href="/pages/careers">Careers</a>{% endif %}
+        {% if settings.download != blank %}<a href="{{ settings.download }}">Download the app</a>{% endif %}
+        <a href="/pages/b2b-query" class="pro-link">Salon & B2B enquiries <span>↗</span></a>
+      </nav>
+    </div>
+    <div class="legal"><span>© {{ 'now' | date:'%Y' }} {{ shop.name }}</span>
+      <a href="/pages/privacy-policy">Privacy policy</a><a href="/pages/terms-amp-conditions">Terms & conditions</a>
+      <div class="payments">{% for pay in shop.enabled_payment_types %}{{ pay | payment_type_svg_tag }}{% endfor %}</div>
+      <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+    </div>
+  </div>
+</footer>
+
 {% schema %}
 {
   "name": "Footer",

@@ -8,13 +8,13 @@ async function cart(path,data,now=false){
  if(now){location.assign(root+'checkout');return}
  let markup=r.sections?.bag||await fetch(root+'cart?section_id=bag').then(r=>r.text())
  for(let m of all('#basket .mount,.cartpage')){m.innerHTML=markup;if(note&&$('textarea',m))$('textarea',m).value=note}
- for(let n of all('[data-count]'))n.textContent=$('#basket [data-size]').dataset.size
+ for(let n of all('[data-count]')){n.textContent=$('#basket [data-size]').dataset.size;if(n.tagName==='SUP')n.parentNode.setAttribute('aria-label','Shopping bag, '+n.textContent+' items')}
  if($('#quick').open)$('#quick').close()
  open('basket');hearts()
  if(data.discount)warn(r.discount_codes?.some(d=>d.applicable)?'Code accepted · '+money(r.total_discount)+' total savings':'Check code and eligibility')
 }
 const stored=()=>JSON.parse(localStorage.getItem('sau-love')||'[]')
-function hearts(){for(let h of all('[data-heart]'))h.setAttribute('aria-pressed',stored().includes(h.dataset.heart))}
+function hearts(){const saved=new Set(stored());for(let h of all('[data-heart]'))h.setAttribute('aria-pressed',saved.has(h.dataset.heart))}
 hearts()
 $('.navcopy').innerHTML=$('.nav').innerHTML
 addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>15))
@@ -28,7 +28,7 @@ document.addEventListener('change',e=>{
  if(f.closest('.info')){let u=new URL(location.href);u.searchParams.set('variant',s.value);if(u.protocol.startsWith('http'))history.replaceState({},'',u)} if(v.img){let box=f.closest('[data-item]');let slide=$('[data-media="'+v.img+'"]',box);if(slide)slide.parentNode.scrollLeft=slide.offsetLeft;else if(v.url&&$('.photo img',box)){let img=$('.photo img',box);img.removeAttribute('srcset');img.src=v.url}}
 })
 document.addEventListener('submit',async e=>{
- if(!e.target.matches('.buy'))return;e.preventDefault();let f=e.target,b=e.submitter;b.disabled=true
+ if(!e.target.matches('.buy'))return;e.preventDefault();let f=e.target,b=e.submitter||$('[data-add]',f);if(b.hidden||b.disabled)return;b.disabled=true
  try{await cart('add',{items:[{id:Number(f.elements.id.value),quantity:Number(f.elements.quantity?.value||1)}]},b.name==='now')}catch(err){warn(err.message)}finally{b.disabled=false}
 })
 document.addEventListener('click',async e=>{
@@ -37,7 +37,7 @@ document.addEventListener('click',async e=>{
  try{
  if(d.open){open(d.open);if(d.open==='search')$('#search input').focus()}
  if(d.close!=null||e.target===b&&b.tagName==='DIALOG'&&e.clientX<b.getBoundingClientRect().left)b.closest('dialog').close()
- if(d.heart){let a=stored();if(a.includes(d.heart)){a=a.filter(x=>x!==d.heart);b.closest('#saved .card')?.remove()}else a.push(d.heart);localStorage.setItem('sau-love',JSON.stringify(a));hearts()}
+ if(d.heart){let a=stored();if(a.includes(d.heart)){a=a.filter(x=>x!==d.heart);b.closest('#saved .card')?.remove()}else a.push(d.heart);localStorage.setItem('sau-love',JSON.stringify(a));hearts();if($('#saved')&&!a.length)$('#saved').textContent='Your wishlist is empty.'}
  if(d.step){let q=$('input',b.parentNode);q.value=Math.max(1,+q.value+Number(d.step))}
  if(d.notify){open('notify');$('#Stock [type=hidden][name="contact[body]"]').value='Restock request: '+d.notify+' variant '+b.form.elements.id.value}
  if(d.change){b.disabled=true;await cart('change',{id:b.parentNode.dataset.key,quantity:+d.change})}
@@ -45,7 +45,7 @@ document.addEventListener('click',async e=>{
  if(d.quick){let m=$('.mount',open('quick'));m.textContent='Loading…';try{m.innerHTML=await section(d.quick,'quick');hearts()}catch{m.innerHTML='<a class=btn>Open product</a>';m.firstChild.href=d.quick}}
  if(d.zoom){let m=$('.mount',open('zoom'));m.replaceChildren(new Image());m.firstChild.src=d.zoom;m.firstChild.alt=b.querySelector('img').alt}
  if(d.group){b.disabled=true;await cart('add',{items:d.group.split(',').filter(Boolean).map(id=>({id:+id,quantity:1}))})}
- }catch(err){warn(err.message)}finally{b.disabled=false}
+ }catch(err){warn(err.message)}finally{if(b.hasAttribute('data-group')||b.hasAttribute('data-change'))b.disabled=false}
 })
 async function section(url,id){let u=new URL(url,location.href);u.searchParams.set('section_id',id);let r=await fetch(u);if(!r.ok)throw Error('Unable to load. Please retry.');return r.text()}
 let timer,seq=0,input=$('#search input'),terms=all('#search .chips a')
@@ -82,7 +82,7 @@ function setupHero(s){
  }
  function update(){
   ticking=false
-  const rect=s.getBoundingClientRect()
+  const rect={height:s.offsetHeight}
   const depth=motion.matches?0:Math.min(1,Math.max(0,scrollY/Math.max(rect.height,1)))*Math.min(13,rect.height*.018)
   s.style.setProperty('--depth',depth.toFixed(2)+'px')
  }
@@ -105,6 +105,7 @@ function setupHero(s){
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.6)go(index+(dx<0?1:-1))
   start=null
  },{passive:true})
+ window.addEventListener("store:home",()=>{schedule();update()})
  const preference=()=>{pause(motion.matches);update()}
  motion.addEventListener('change',preference)
  window.addEventListener('scroll',scroll,{passive:true})
@@ -214,7 +215,7 @@ function bindShopping(scope){
   }
  }
  for(const rail of scope.querySelectorAll('.rail:not([data-bound])')){
-  rail.dataset.bound='true'
+  rail.dataset.bound='true';rail.tabIndex=0
   if(rail.parentElement.querySelector(':scope > .row [data-move],:scope > .story-nav'))continue
   const controls=document.createElement('div');controls.className='pager'
   controls.innerHTML='<button aria-label="Previous items">←</button><button aria-label="Next items">→</button>'
@@ -223,7 +224,7 @@ function bindShopping(scope){
   const update=()=>{controls.hidden=rail.scrollWidth<=rail.clientWidth+2;prev.disabled=rail.scrollLeft<2;next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2}
   for(const b of controls.children)b.onclick=()=>rail.scrollBy({left:(b===prev?-1:1)*((rail.firstElementChild?.offsetWidth||150)+16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
   rail.addEventListener('scroll',update,{passive:true})
-  new ResizeObserver(update).observe(rail);update()
+  controls.hidden=true;new ResizeObserver(update).observe(rail)
  }
 }
 bindShopping(document)
@@ -234,3 +235,15 @@ document.addEventListener('shopify:section:load',e=>bindShopping(e.target))
 
 const header=document.getElementById('shopify-section-header')
 if(header)new ResizeObserver(()=>document.documentElement.style.setProperty('--mast',header.offsetHeight+'px')).observe(header)
+// Store finish
+document.body.id='top'
+document.addEventListener('click',event=>{
+ const back=event.target.closest('.back-top')
+ if(back){event.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});$('.skip').focus({preventScroll:true})}
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&document.activeElement.closest('.nav details'))document.activeElement.closest('details').querySelector('summary').focus()
+})
+for(const el of all('[data-close]'))if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label','Close dialog')
+for(const input of all('.buy input[name=quantity]'))input.addEventListener('change',()=>{input.value=String(Math.max(1,Math.floor(Number(input.value)||1)))})
+

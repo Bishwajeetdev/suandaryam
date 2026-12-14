@@ -1,8 +1,8 @@
 <div class="wrap row mast">
 <button class="mobile" data-open="menu" aria-label="Menu">{% render 'icon',name:'menu' %}</button>
-<button class="finder" data-open="search" aria-label="Search">{% render 'icon',name:'search' %}<span>Search products & ingredients</span></button>
-<a class="logo" href="{{ routes.root_url }}">{% if settings.logo %}{% render 'img',image:settings.logo,alt:shop.name %}{% else %}<img width="42" height="42" src="{{ 'brand121.png' | asset_url }}" alt="">Saundaryam{% endif %}</a>
-<div class="actions"><button data-open="account" aria-label="Account">{% render 'icon',name:'user' %}</button><a href="/pages/wishlist" aria-label="Wishlist">{% render 'icon',name:'heart' %}</a><button data-open="basket" aria-label="Shopping bag">{% render 'icon',name:'bag' %}<sup data-count>{{ cart.item_count }}</sup></button></div></div>
+<button class="finder" data-open="search" aria-label="Search products & ingredients">{% render 'icon',name:'search' %}<span>Search products & ingredients</span></button>
+<a class="logo" href="{{ routes.root_url }}">{% if settings.logo %}{% render 'img',image:settings.logo,alt:shop.name %}{% else %}<img class="monogram" width="42" height="42" src="{{ 'brand121.png' | asset_url }}" alt="">Saundaryam{% endif %}</a>
+<div class="actions"><button data-open="account" aria-label="Account">{% render 'icon',name:'user' %}</button><a href="/pages/wishlist" aria-label="Wishlist">{% render 'icon',name:'heart' %}</a><button data-open="basket" aria-label="Shopping bag, {{ cart.item_count }} items">{% render 'icon',name:'bag' %}<sup aria-hidden="true" data-count>{{ cart.item_count }}</sup></button></div></div>
 <nav class="nav wrap" aria-label="Shop">
 {% assign names = 'Best Sellers|Face & Body Care|Hair Care|Lip Care|Combos|New Launches' | split:'|' %}{% assign paths = 'best-sellers|face-body-care|hair-care|lip-care|combo|all?sort_by=created-descending' | split:'|' %}
 {% if section.settings.menu.links.size > 0 %}{% assign names = section.settings.menu.links %}{% endif %}
@@ -16,7 +16,7 @@
 </div></div></details>{% endfor %}
 {% if section.settings.season %}<a href="{{ section.settings.season.url }}">{{ section.settings.season.title }}</a>{% endif %}
 <a href="/pages/b2b-query">Salon & B2B</a><details><summary>More</summary><div class="mega"><div class="wrap row">{% render 'links' %}</div></div></details></nav>
-<dialog id="menu" class="drawer"><button data-close aria-label="Close">×</button><div class="navcopy"></div></dialog>
+<dialog aria-label="Shop navigation" id="menu" class="drawer"><button data-close aria-label="Close">×</button><div class="navcopy"></div></dialog>
 <div class="mobile bottom"><a href="{{ routes.root_url }}">Home</a><button data-open="menu">Categories</button><button data-open="account">Account</button><button data-open="basket">Cart (<span data-count>{{ cart.item_count }}</span>)</button></div>
 {% schema %}
 {

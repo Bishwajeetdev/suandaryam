@@ -5,9 +5,13 @@
 <link rel="canonical" href="{{ canonical_url }}">
 <meta name="description" content="{{ page_description | escape }}">
 {{ content_for_header }}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap" rel="stylesheet">
-<style>:root{--primary:{{ settings.primary }};--deep:{{ settings.deep }};--sage:{{ settings.sage }};--mist:{{ settings.mist }};--cream:{{ settings.cream }};--leaf:{{ settings.leaf }};--ink:{{ settings.ink }};--line:{{ settings.line }};--radius:{% if settings.buttons == 'pill' %}40px{% else %}7px{% endif %}}</style>
+{{ 'dm-sans-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'playfair-display-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+<style>
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("{{ 'dm-sans-normal.woff2' | asset_url }}") format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url("{{ 'playfair-display-normal.woff2' | asset_url }}") format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url("{{ 'playfair-display-italic.woff2' | asset_url }}") format("woff2")}
+:root{--primary:{{ settings.primary }};--deep:{{ settings.deep }};--sage:{{ settings.sage }};--mist:{{ settings.mist }};--cream:{{ settings.cream }};--leaf:{{ settings.leaf }};--ink:{{ settings.ink }};--line:{{ settings.line }};--radius:{% if settings.buttons == 'pill' %}40px{% else %}7px{% endif %}}</style>
 {{ 'store.css' | asset_url | stylesheet_tag }}
 <script type="module" src="{{ 'store.js' | asset_url }}"></script>
 <script defer src="{{ 'motion.js' | asset_url }}"></script>

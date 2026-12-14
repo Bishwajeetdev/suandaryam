@@ -696,13 +696,6 @@
     "community": {
       "type": "campaign",
       "settings": {}
-    },
-    "join": {
-      "type": "join",
-      "settings": {
-        "title": "Join the Saundaryam circle",
-        "eye": "New launches & offers"
-      }
     }
   },
   "order": [
@@ -723,7 +716,6 @@
     "ingredients",
     "promise",
     "love",
-    "community",
-    "join"
+    "community"
   ]
 }
