@@ -1,4 +1,6 @@
-{% if section.blocks.size > 0 %}{% assign cfg = section.settings %}<div class="wrap pad module"><div class="heading"><div class="eye">{{ cfg.eye }}</div><h2>{{ cfg.title }}</h2></div><div class="promise">{% render 'img',image:cfg.image %}{% for b in section.blocks %}<div class="tile"><h3>{{ b.settings.label }}</h3>{{ b.settings.body }}</div>{% endfor %}</div></div>{% endif %}
+{% if section.blocks.size > 0 %}<section class="wrap pad"><div class="heading"><div class="eye">{{ section.settings.eye }}</div><h2>{{ section.settings.title }}</h2></div>
+<div class="values">{% if section.settings.image %}{% render 'img',image:section.settings.image %}{% else %}<img src="{{ 'brand78.jpg' | asset_url }}" width="560" height="560" loading="lazy" alt="Saundaryam home care kit">{% endif %}
+<div>{% assign icons = 'leaf,truck,return,chat' | split:',' %}{% for b in section.blocks %}<article {{ b.shopify_attributes }}>{% render 'icon',name:icons[forloop.index0] %}<h3>{{ b.settings.label }}</h3>{{ b.settings.body }}</article>{% endfor %}</div></div></section>{% endif %}
 {% schema %}
 {
   "name": "Promise",

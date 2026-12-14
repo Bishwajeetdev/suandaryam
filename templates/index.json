@@ -95,64 +95,72 @@
       "settings": {
         "title": "Shop by category",
         "eye": "Explore the range",
-        "shape": "circle",
+        "shape": "portrait",
         "link": "/collections/all"
       },
       "blocks": {
         "b0": {
           "type": "tile",
           "settings": {
-            "label": "Skin Care",
-            "link": "/collections/skin-care",
-            "asset": "brand110.jpg"
+            "label": "Hair care",
+            "link": "/collections/hair-care",
+            "asset": "brand113.jpg"
           }
         },
         "b1": {
           "type": "tile",
           "settings": {
-            "label": "Face Body Care",
-            "link": "/collections/face-body-care",
-            "asset": "brand111.jpg"
+            "label": "Skin care",
+            "link": "/collections/skin-care",
+            "asset": "brand110.jpg"
           }
         },
         "b2": {
           "type": "tile",
           "settings": {
-            "label": "Hair Care",
-            "link": "/collections/hair-care",
-            "asset": "brand113.jpg"
+            "label": "Body care",
+            "link": "/collections/face-body-care",
+            "asset": "brand111.jpg"
           }
         },
         "b3": {
           "type": "tile",
           "settings": {
-            "label": "Lip Care",
+            "label": "Lip care",
             "link": "/collections/lip-care",
-            "asset": "brand112.jpg"
+            "asset": "brand7.jpg"
           }
         },
         "b4": {
           "type": "tile",
           "settings": {
-            "label": "Combo",
+            "label": "Combos",
             "link": "/collections/combo",
-            "asset": "brand60.jpg"
+            "asset": "brand4.jpg"
           }
         },
         "b5": {
           "type": "tile",
           "settings": {
-            "label": "Best Sellers",
-            "link": "/collections/best-sellers",
-            "asset": "brand100.jpg"
+            "label": "Facial kits",
+            "link": "/collections/facial-kit",
+            "asset": "brand6.jpg"
           }
         },
         "b6": {
           "type": "tile",
           "settings": {
-            "label": "Facial Kit",
-            "link": "/collections/facial-kit",
-            "asset": "brand31.jpg"
+            "label": "New arrivals",
+            "link": "/collections/all?sort_by=created-descending",
+            "asset": "brand100.jpg"
+          }
+        },
+        "b7": {
+          "type": "tile",
+          "settings": {
+            "label": "Best sellers",
+            "link": "/collections/best-sellers",
+            "asset": "brand60.jpg"
           }
         }
       },
@@ -163,7 +171,8 @@
         "b3",
         "b4",
         "b5",
-        "b6"
+        "b6",
+        "b7"
       ]
     },
     "trend": {
@@ -316,159 +325,71 @@
       "settings": {}
     },
     "skin": {
-      "type": "discover",
+      "type": "rituals",
       "settings": {
-        "title": "Skin care",
-        "eye": "Explore the range",
-        "shape": "portrait",
-        "link": "/collections/skin-care"
+        "title": "Build your routine",
+        "eye": "The Saundaryam edit"
       },
       "blocks": {
-        "b0": {
-          "type": "tile",
+        "skin-care": {
+          "type": "board",
           "settings": {
-            "label": "Face Cream",
-            "link": "/collections/face-cream",
-            "asset": "brand110.jpg"
+            "title": "Skin care",
+            "eye": "Daily essentials",
+            "link": "/collections/skin-care",
+            "one": "vitamin-c-facial-serum-brightening-hydrating-glow-serum",
+            "one_label": "Vitamin C serum",
+            "two": "2-salicylic-acid-facewash-100ml",
+            "two_label": "Face wash",
+            "three": "2-salicylic-acid-toner",
+            "three_label": "Toner",
+            "four": "gold-night-cream",
+            "four_label": "Night cream",
+            "five": "green-algae-clay-detox-peel-off-mask",
+            "five_label": "Clay mask"
           }
         },
-        "b1": {
-          "type": "tile",
+        "hair-care": {
+          "type": "board",
           "settings": {
-            "label": "Face Mask",
-            "link": "/collections/face-mask",
-            "asset": "brand31.jpg"
+            "title": "Hair care",
+            "eye": "Root to tip",
+            "link": "/collections/hair-care",
+            "one": "korean-elixir-rosemary-hair-tonic",
+            "one_label": "Rosemary tonic",
+            "two": "keratin-shampoo-300g",
+            "two_label": "Shampoo",
+            "three": "keratin-mask-200ml",
+            "three_label": "Hair mask",
+            "four": "hair-spa-500gm",
+            "four_label": "Hair spa",
+            "five": "complete-hair-care-combo-korean-hair-tonic-keratin-smoothing-shampoo-collagen-hair-mask",
+            "five_label": "Hair duo & tonic"
           }
         },
-        "b2": {
-          "type": "tile",
+        "face-body-care": {
+          "type": "board",
           "settings": {
-            "label": "Face Moisturizer",
-            "link": "/collections/face-moisturizer",
-            "asset": "brand60.jpg"
-          }
-        },
-        "b3": {
-          "type": "tile",
-          "settings": {
-            "label": "Face Pack",
-            "link": "/collections/face-pack",
-            "asset": "brand111.jpg"
-          }
-        },
-        "b4": {
-          "type": "tile",
-          "settings": {
-            "label": "Face Scrub",
-            "link": "/collections/face-scrub",
-            "asset": "brand61.jpg"
-          }
-        },
-        "b5": {
-          "type": "tile",
-          "settings": {
-            "label": "Face Wash",
-            "link": "/collections/face-wash",
-            "asset": "brand72.jpg"
-          }
-        },
-        "b6": {
-          "type": "tile",
-          "settings": {
-            "label": "Toner",
-            "link": "/collections/toner",
-            "asset": "brand4.jpg"
+            "title": "Face & body",
+            "eye": "The finishing touches",
+            "link": "/collections/face-body-care",
+            "one": "beetroot-lip-care-duo-lip-scrub-lip-moisturizer-combo",
+            "one_label": "Lip care duo",
+            "two": "beetroot-lip-moisturizer",
+            "two_label": "Lip balm",
+            "three": "beetroot-lip-scrub",
+            "three_label": "Lip scrub",
+            "four": "under-eye-roll-on-cream-coffee-oil",
+            "four_label": "Eye cream",
+            "five": "saundaryam-lipo-gel-wax",
+            "five_label": "Gel wax"
           }
         }
       },
       "block_order": [
-        "b0",
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "b5",
-        "b6"
-      ]
-    },
-    "hair": {
-      "type": "discover",
-      "settings": {
-        "title": "Hair care",
-        "eye": "Explore the range",
-        "shape": "circle",
-        "link": "/collections/hair-care"
-      },
-      "blocks": {
-        "b0": {
-          "type": "tile",
-          "settings": {
-            "label": "Hair Mask",
-            "link": "/collections/hair-mask",
-            "asset": "brand113.jpg"
-          }
-        },
-        "b1": {
-          "type": "tile",
-          "settings": {
-            "label": "Hair Shampoo",
-            "link": "/collections/hair-shampoo",
-            "asset": "brand22.jpg"
-          }
-        },
-        "b2": {
-          "type": "tile",
-          "settings": {
-            "label": "Hair Spa",
-            "link": "/collections/hair-spa",
-            "asset": "brand50.jpg"
-          }
-        },
-        "b3": {
-          "type": "tile",
-          "settings": {
-            "label": "Hair Tonic",
-            "link": "/collections/hair-tonic",
-            "asset": "brand113.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1",
-        "b2",
-        "b3"
-      ]
-    },
-    "lip": {
-      "type": "discover",
-      "settings": {
-        "title": "Lip care",
-        "eye": "Explore the range",
-        "shape": "circle",
-        "link": "/collections/lip-care"
-      },
-      "blocks": {
-        "b0": {
-          "type": "tile",
-          "settings": {
-            "label": "Lip Moisturizer",
-            "link": "/collections/lip-moisturizer",
-            "asset": "brand112.jpg"
-          }
-        },
-        "b1": {
-          "type": "tile",
-          "settings": {
-            "label": "Lip Scrub",
-            "link": "/collections/lip-scrub",
-            "asset": "brand112.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "b0",
-        "b1"
+        "skin-care",
+        "hair-care",
+        "face-body-care"
       ]
     },
     "gifts": {
@@ -606,7 +527,8 @@
     "ingredients": {
       "type": "ingredients",
       "settings": {
-        "title": "Ingredient explorer"
+        "title": "Ingredient explorer",
+        "eye": "Inside the formulas"
       },
       "blocks": {
         "b0": {
@@ -614,34 +536,34 @@
           "settings": {
             "label": "Salicylic acid",
             "pick": "2-salicylic-acid-toner",
-            "other": "salicylic-acid-spf-50-acne-care-combo-salicylic-acid-face-wash-sun-gel-moisturizer",
-            "body": "Explore Salicylic acid in toners and cleansing pairs."
+            "other": "acne-defense-sun-protection-skincare-combo-2-salicylic-acid-face-wash-spf-50-sun-gel-moisturizer",
+            "body": "Explore a salicylic acid toner or pair a daily face wash with SPF 50 sun gel."
           }
         },
         "b1": {
           "type": "active",
           "settings": {
             "label": "Niacinamide",
-            "pick": "niacinamide-rice-water-glow-combo-niacinamide-rice-water-face-wash-spf-50-sun-gel-moisturizer",
+            "pick": "niacinamide-rice-water-facewash",
             "other": "niacinamide-rice-water-glow-duo-face-wash-toner-combo",
-            "body": "Explore Niacinamide in daily skincare duos."
+            "body": "Find niacinamide in a rice water face wash and a matching toner duo."
           }
         },
         "b2": {
           "type": "active",
           "settings": {
             "label": "Rice water",
-            "pick": "niacinamide-rice-water-glow-duo-face-wash-toner-combo",
+            "pick": "niacinamide-rice-water-toner",
             "other": "niacinamide-rice-water-glow-combo-niacinamide-rice-water-face-wash-spf-50-sun-gel-moisturizer",
-            "body": "Explore Rice water in face wash pairings."
+            "body": "Explore rice water in a toner and a face wash paired with sun gel."
           }
         },
         "b3": {
           "type": "active",
           "settings": {
             "label": "Kojic acid",
-            "pick": "glutathione-kojic-acid-brightening-combo-glutathione-kojic-acid-face-wash-spf-50-sun-gel-moisturizer",
-            "other": "glutathione-kojic-acid-face-wash-and-toner-combo-brightening-skincare-duo",
+            "pick": "glutathione-kojic-acid-face-wash",
+            "other": "glutathione-kojic-acid-brightening-combo-glutathione-kojic-acid-face-wash-spf-50-sun-gel-moisturizer",
             "body": "Explore Kojic acid in brightening routines."
           }
         },
@@ -665,12 +587,52 @@
     },
     "promise": {
       "type": "promise",
-      "settings": {}
+      "settings": {
+        "eye": "From our store to you",
+        "title": "Shopping with Saundaryam"
+      },
+      "blocks": {
+        "p0": {
+          "type": "point",
+          "settings": {
+            "label": "Routine sets",
+            "body": "Explore paired products and complete kits."
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "label": "Delivery",
+            "body": "Free shipping on orders over ₹1,000."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "label": "Returns",
+            "body": "Check the return and exchange policy before ordering."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "label": "Customer care",
+            "body": "Get in touch for product and order questions."
+          }
+        }
+      },
+      "block_order": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ]
     },
     "love": {
       "type": "love",
       "settings": {
-        "title": "Customer love"
+        "title": "Customer love",
+        "eye": "From our community"
       },
       "blocks": {
         "b0": {
@@ -754,8 +716,6 @@
     "deals",
     "freebies",
     "skin",
-    "hair",
-    "lip",
     "gifts",
     "new",
     "sets",

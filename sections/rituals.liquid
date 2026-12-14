@@ -1,0 +1,109 @@
+<section class="wrap pad ritual">
+<div class="heading"><div class="eye">{{ section.settings.eye }}</div><h2>{{ section.settings.title }}</h2></div>
+<div class="boards">{% for b in section.blocks %}{% assign s = b.settings %}
+<article {{ b.shopify_attributes }}><div class="board-head"><div><small>{{ s.eye }}</small><h3>{{ s.title }}</h3></div>{% if s.cover %}{% render 'img',image:s.cover %}{% elsif s.one != blank %}{% render 'img',image:s.one.featured_image %}{% endif %}</div>
+<div class="board-body">{% assign keys = 'one,two,three,four,five' | split:',' %}
+{% for key in keys %}{% assign p = s[key] %}{% assign lk = key | append:'_label' %}{% if p != blank %}
+<a href="{{ p.url }}">{% render 'img',image:p.featured_image,alt:p.title %}<span>{{ s[lk] | default:p.title }}</span></a>
+{% endif %}{% endfor %}</div><a class="board-end" href="{{ s.link }}">Shop all {{ s.title | downcase }} →</a></article>{% endfor %}</div></section>
+{% schema %}
+{
+  "name": "Ritual boards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "eye",
+      "label": "Eye"
+    }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "board",
+      "name": "Range",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "eye",
+          "label": "Eye"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "cover",
+          "label": "Cover"
+        },
+        {
+          "type": "product",
+          "id": "one",
+          "label": "One"
+        },
+        {
+          "type": "text",
+          "id": "one_label",
+          "label": "One Label"
+        },
+        {
+          "type": "product",
+          "id": "two",
+          "label": "Two"
+        },
+        {
+          "type": "text",
+          "id": "two_label",
+          "label": "Two Label"
+        },
+        {
+          "type": "product",
+          "id": "three",
+          "label": "Three"
+        },
+        {
+          "type": "text",
+          "id": "three_label",
+          "label": "Three Label"
+        },
+        {
+          "type": "product",
+          "id": "four",
+          "label": "Four"
+        },
+        {
+          "type": "text",
+          "id": "four_label",
+          "label": "Four Label"
+        },
+        {
+          "type": "product",
+          "id": "five",
+          "label": "Five"
+        },
+        {
+          "type": "text",
+          "id": "five_label",
+          "label": "Five Label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ritual boards"
+    }
+  ]
+}
+{% endschema %}

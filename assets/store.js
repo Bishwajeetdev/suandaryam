@@ -56,22 +56,78 @@ input.oninput=()=>{clearTimeout(timer);let q=input.value.trim(),m=$('#results');
  }catch{m.textContent='Press Search for full results.'}},250)}
 if($('#saved')){let a=stored();$('#saved').innerHTML=a.length?(await Promise.all(a.map(h=>section(root+'products/'+encodeURIComponent(h),'single').catch(()=>'')))).join(''):'Your wishlist is empty.';hearts()}
 
-for(let s of all('[data-slider]')){
- let i=0,slides=all('.slide',s),pause=matchMedia('(prefers-reduced-motion:reduce)').matches
- function go(j){i=j;slides.forEach((x,k)=>x.hidden=k!==i);all('[data-dot]',s).forEach((x,k)=>x.setAttribute('aria-pressed',i===k))}
- all('[data-dot]',s).forEach((x,k)=>x.onclick=()=>go(k))
- let control=$('[data-pause]',s);control.onclick=()=>{pause=!pause;control.textContent=pause?'▷':'Ⅱ';control.setAttribute('aria-label',pause?'Play slideshow':'Pause slideshow')}
- if(pause){control.textContent='▷';control.setAttribute('aria-label','Play slideshow')}
- setInterval(()=>{if(slides.length&&!pause&&!s.matches(':hover,:focus-within')&&!document.hidden)go((i+1)%slides.length)},7500)
+function setupHero(s){
+ if(s.classList.contains('ready'))return
+ const slides=all('.slide',s),dots=all('[data-dot]',s),control=$('[data-pause]',s),motion=matchMedia('(prefers-reduced-motion:reduce)')
+ if(!slides.length)return
+ let index=0,paused=motion.matches,timer,start,ticking=false
+ const schedule=()=>{
+  clearTimeout(timer)
+  if(!paused&&slides.length>1&&s.isConnected)timer=setTimeout(()=>{
+   if(!s.isConnected)return
+   if(!document.hidden&&!s.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&s.matches(':hover'))&&!$('dialog[open]'))go(index+1)
+   else schedule()
+  },7500)
+ }
+ function go(n){
+  index=(n+slides.length)%slides.length
+  slides.forEach((slide,k)=>{
+   slide.hidden=false
+   slide.inert=k!==index
+   slide.classList.toggle('current',k===index)
+   slide.setAttribute('aria-hidden',k!==index)
+   dots[k].setAttribute('aria-pressed',k===index)
+  })
+  schedule()
+ }
+ function update(){
+  ticking=false
+  const rect=s.getBoundingClientRect()
+  const depth=motion.matches?0:Math.min(1,Math.max(0,scrollY/Math.max(rect.height,1)))*Math.min(13,rect.height*.018)
+  s.style.setProperty('--depth',depth.toFixed(2)+'px')
+ }
+ function scroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+ function pause(value){
+  paused=value;control.textContent=paused?'▷':'Ⅱ'
+  control.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')
+  schedule()
+ }
+ dots.forEach((b,k)=>b.onclick=()=>go(k))
+ control.onclick=()=>pause(!paused)
+ s.addEventListener('keydown',e=>{
+  if(e.target.closest('dialog'))return
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));dots[index].focus({preventScroll:true})}
+ })
+ s.addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('dialog')?e.touches[0]:null},{passive:true})
+ s.addEventListener('touchend',e=>{
+  if(!start)return
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.6)go(index+(dx<0?1:-1))
+  start=null
+ },{passive:true})
+ const preference=()=>{pause(motion.matches);update()}
+ motion.addEventListener('change',preference)
+ window.addEventListener('scroll',scroll,{passive:true})
+ const observer=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){window.addEventListener('scroll',scroll);scroll()}
+  else window.removeEventListener('scroll',scroll)
+ })
+ observer.observe(s)
  $('dialog',s).onclose=()=>$('video',s).pause()
+ s.classList.add('ready');go(0);preference()
+ s.addEventListener('shopify:block:select',e=>{let k=slides.indexOf(e.target.closest('.slide'));if(k>=0){go(k);pause(true)}})
+ s.closest('.shopify-section')?.addEventListener('shopify:section:unload',()=>{clearTimeout(timer);observer.disconnect();window.removeEventListener('scroll',scroll);motion.removeEventListener('change',preference)})
 }
+all('[data-slider]').forEach(setupHero)
+document.addEventListener('shopify:section:load',e=>all('[data-slider]',e.target).forEach(setupHero))
+
 for(let m of all('.module')){
  all('[data-tab],[data-filter]',m).forEach(b=>b.onclick=()=>{
  all('.tabs button',m).forEach(x=>x.setAttribute('aria-pressed',x===b))
  if(b.dataset.tab)all('[data-panel]',m).forEach((p,i)=>p.hidden=i!==+b.dataset.tab)
  else{all('[data-kind]',m).forEach(x=>x.hidden=!['all',x.dataset.kind].includes(b.dataset.filter));$('[data-empty]',m).hidden=!!$('[data-kind]:not([hidden])',m)}
  })
- all('[data-move]',m).forEach(b=>b.onclick=()=>{let r=$('.rail',b.closest('[data-panel]'));r.scrollLeft+=b.dataset.move*(r.firstElementChild.offsetWidth+16)})
+ all('[data-move]',m).forEach(b=>b.onclick=()=>{let r=$('.rail',b.closest('[data-panel]')||m),card=$(':scope > :not([hidden])',r);if(!card)return;let x=r.scrollLeft+b.dataset.move*(card.offsetWidth+16);if(x< -1)x=r.scrollWidth;else if(b.dataset.move==='1'&&r.scrollLeft+r.clientWidth>=r.scrollWidth-2)x=0;r.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})})
  let spend=$('[data-spend]',m);if(spend){spend.oninput=()=>all('[data-threshold]',m).forEach(t=>{let n=t.dataset.threshold-spend.value;$('strong',t).textContent=n>0?'Add '+money(n*100):'Unlocked'});spend.oninput()}
 }
 document.addEventListener('click',async e=>{

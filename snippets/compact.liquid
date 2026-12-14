@@ -1,0 +1,2 @@
+{% if p != blank %}<div class="pick"><a href="{{ p.url }}">{% render 'img',image:p.featured_image %}<span>{{ p.title }}<b>{% render 'money',value:p.price %}</b></span></a>
+{% if p.available and p.variants.size == 1 %}<button data-group="{{ p.selected_or_first_available_variant.id }}" aria-label="Add {{ p.title | escape }}">+</button>{% else %}<button data-quick="{{ p.url }}" aria-label="View {{ p.title | escape }}">↗</button>{% endif %}</div>{% endif %}
