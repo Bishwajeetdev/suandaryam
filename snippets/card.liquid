@@ -3,4 +3,4 @@
 {% if p.available == false %}<small>Sold out</small>{% elsif p.metafields.custom.badge != blank %}<small>{{ p.metafields.custom.badge }}</small>{% elsif v.compare_at_price > v.price %}<small>Sale</small>{% endif %}
 <button data-quick="{{ p.url }}" class="view">Quick view</button></div>
 {% if p.metafields.reviews.rating.value %}<span>★ {{ p.metafields.reviews.rating.value }} ({{ p.metafields.reviews.rating_count }})</span>{% endif %}
-<a class="title" href="{{ p.url }}">{{ p.title }}</a>{% render 'buy',p:p,v:v,mini:true,qty:qty %}</article>
+{% if p.type != blank %}<span class="label-type">{{ p.type | escape }}</span>{% endif %}<a class="title" href="{{ p.url }}">{{ p.title }}</a>{% render 'buy',p:p,v:v,mini:true,qty:qty %}</article>

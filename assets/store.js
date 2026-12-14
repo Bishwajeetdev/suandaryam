@@ -132,16 +132,13 @@ for(let m of all('.module')){
 }
 document.addEventListener('click',async e=>{
  let b=e.target.closest('[data-thumb],[data-variant],[data-next]');if(!b)return
- if(b.hasAttribute('data-thumb')){let r=$('.slides',b.closest('.gallery'));r.scrollLeft=r.clientWidth*b.dataset.thumb}
+ if(b.hasAttribute('data-thumb')){let r=$('.slides',b.closest('.gallery'));r.scrollTo({left:r.clientWidth*b.dataset.thumb,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
  if(b.dataset.variant){let v=$('.buy select',b.closest('[data-item]'));v.value=b.dataset.variant;v.dispatchEvent(new Event('change',{bubbles:true}))}
  if(b.hasAttribute('data-next')){e.preventDefault();try{let r=await fetch(b.href);if(!r.ok)throw Error();let doc=new DOMParser().parseFromString(await r.text(),'text/html'),g=$('[data-grid]');g.append(...$('[data-grid]',doc).children);g.append(...all('.sold',g));let n=$('[data-next]',doc);if(n)b.href=n.href;else b.remove();hearts()}catch{location.href=b.href}}
 })
-for(let s of all('.sorting select'))s.onchange=()=>s.form.requestSubmit()
+for(let s of all('.sorting select[name=sort_by]'))s.onchange=()=>s.form.requestSubmit()
 for(let s of all('.compare input'))s.oninput=()=>s.parentNode.style.setProperty('--cut',s.value+'%')
-if($('.stickybuy')){
- let b=$('[data-sticky]'),v=$('.info select')
- function sync(){let o=v.selectedOptions[0];b.textContent=(o.dataset.stock==='true'?'Add to cart':'Notify me')+' · '+money(o.dataset.price);b.onclick=()=>$('.info .buy button:not([hidden]).wide').click()}
- v.addEventListener('change',sync);sync()
+if($('[data-recommend]')){
  let m=$('[data-recommend]');fetch(m.dataset.recommend).then(r=>r.ok?r.text():'').then(s=>{m.innerHTML=s;hearts()}).catch(()=>{})
 }
 for(let c of all('[data-country]'))if(c.dataset.country)c.value=c.dataset.country
@@ -169,3 +166,71 @@ document.addEventListener('click',e=>{let d=e.target;if(d.tagName==='DIALOG'){le
 for(let g of all('.gallery .slides'))g.addEventListener('scroll',()=>all('video',g).forEach(v=>{if(Math.abs(v.parentElement.offsetLeft-g.scrollLeft)>g.clientWidth/2)v.pause()}))
 let initial=$('.info select');if(initial&&location.search.includes('variant='))initial.dispatchEvent(new Event('change',{bubbles:true}))
 for(let t of all('.nav details'))t.addEventListener('focusout',e=>{if(e.relatedTarget&&!t.contains(e.relatedTarget))t.open=false})
+
+
+// Shared interactions for storefront sections and the offline preview.
+function bindShopping(scope){
+ for(const g of scope.querySelectorAll('.gallery:not([data-bound])')){
+  g.dataset.bound='true'
+  const r=$('.slides',g),thumbs=all('[data-thumb]',g),count=thumbs.length
+  if(!count)continue
+  const page=()=>Math.round(r.scrollLeft/Math.max(1,r.clientWidth))
+  function select(n){thumbs[(n+count)%count]?.click()}
+  for(const b of all('[data-skip]',g))b.onclick=()=>select(page()+Number(b.dataset.skip))
+  r.addEventListener('keydown',e=>{
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(page()+(e.key==='ArrowRight'?1:-1))}
+  })
+  function show(){
+   let n=page()
+   thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+   if($('output',g))$('output',g).textContent=(n+1)+' / '+count
+   all('video',r).forEach(v=>{if(!r.children[n]?.contains(v))v.pause()})
+  }
+  r.addEventListener('scroll',show,{passive:true})
+  show()
+ }
+ for(const page of scope.querySelectorAll('.product:not([data-bound])')){
+  page.dataset.bound='true'
+  const v=$('.info select',page),sticky=$('[data-sticky]',page)
+  if(!v)continue
+  function syncVariant(){
+   let opt=v.selectedOptions[0]
+   all('[data-variant]',page).forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.variant===v.value))
+   if(sticky){
+    sticky.textContent=(opt.dataset.stock==='true'?'Add to cart':'Notify me')+' · '+money(opt.dataset.price)
+    sticky.onclick=()=>$('.info .buy button.wide:not([hidden])',page)?.click()
+   }
+  }
+  v.addEventListener('change',syncVariant);syncVariant()
+  all('a[href^="#"]',page).forEach(a=>a.addEventListener('click',()=>{
+   const target=document.getElementById(a.hash.slice(1))
+   if(target?.tagName==='DETAILS')target.open=true
+  }))
+  const body=$('.prose',page)
+  if(body&&body.scrollHeight>340){
+   let more=document.createElement('button');more.className='expand';more.textContent='Read more ↓'
+   more.setAttribute('aria-expanded','false');body.classList.add('short');body.after(more)
+   more.onclick=()=>{let short=body.classList.toggle('short');more.textContent=short?'Read more ↓':'Show less ↑';more.setAttribute('aria-expanded',!short);if(short)body.scrollIntoView({block:'start'})}
+  }
+ }
+ for(const rail of scope.querySelectorAll('.rail:not([data-bound])')){
+  rail.dataset.bound='true'
+  if(rail.parentElement.querySelector(':scope > .row [data-move],:scope > .story-nav'))continue
+  const controls=document.createElement('div');controls.className='pager'
+  controls.innerHTML='<button aria-label="Previous items">←</button><button aria-label="Next items">→</button>'
+  rail.after(controls)
+  const [prev,next]=controls.children
+  const update=()=>{controls.hidden=rail.scrollWidth<=rail.clientWidth+2;prev.disabled=rail.scrollLeft<2;next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2}
+  for(const b of controls.children)b.onclick=()=>rail.scrollBy({left:(b===prev?-1:1)*((rail.firstElementChild?.offsetWidth||150)+16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+  rail.addEventListener('scroll',update,{passive:true})
+  new ResizeObserver(update).observe(rail);update()
+ }
+}
+bindShopping(document)
+for(const host of [$('#main'),$('#quick .mount'),$('#basket .mount')].filter(Boolean)){
+ new MutationObserver(entries=>{if(entries.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('.gallery,.product,.rail')||n.querySelector('.gallery,.product,.rail')))))bindShopping(host)}).observe(host,{childList:true,subtree:true})
+}
+document.addEventListener('shopify:section:load',e=>bindShopping(e.target))
+
+const header=document.getElementById('shopify-section-header')
+if(header)new ResizeObserver(()=>document.documentElement.style.setProperty('--mast',header.offsetHeight+'px')).observe(header)

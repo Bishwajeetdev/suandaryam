@@ -7,7 +7,7 @@
 {% assign names = 'Best Sellers|Face & Body Care|Hair Care|Lip Care|Combos|New Launches' | split:'|' %}{% assign paths = 'best-sellers|face-body-care|hair-care|lip-care|combo|all?sort_by=created-descending' | split:'|' %}
 {% if section.settings.menu.links.size > 0 %}{% assign names = section.settings.menu.links %}{% endif %}
 {% for n in names %}{% assign href = paths[forloop.index0] | prepend:'/' | prepend:routes.collections_url %}
-<details><summary>{{ n.title | default:n }}{% if n.object.metafields.custom.menu_tag != blank %}<small class="tag">{{ n.object.metafields.custom.menu_tag }}</small>{% endif %} <small>⌄</small></summary><div class="mega"><div class="wrap grid">
+<details><summary>{{ n.title | default:n }}{% if n.object.metafields.custom.menu_tag != blank %}<small class="tag">{{ n.object.metafields.custom.menu_tag }}</small>{% endif %}</summary><div class="mega"><div class="wrap grid">
 {% if n.links.size > 0 %}{% for group in n.links %}<div><strong>{{ group.title }}</strong>{% for l in group.links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</div>{% endfor %}
 {% else %}<div><strong>By type</strong>{% assign types = 'face-cream,face-mask,face-moisturizer,face-pack,face-scrub,face-wash,facial-kit,toner,eye-brow,skin-care,body-polishing-kit,wax' %}{% if n == 'Hair Care' %}{% assign types = 'hair-mask,hair-shampoo,hair-spa,hair-tonic' %}{% elsif n == 'Lip Care' %}{% assign types = 'lip-moisturizer,lip-scrub' %}{% endif %}{% assign types = types | split:',' %}{% for t in types %}<a href="{{ routes.collections_url }}/{{ t }}">{{ t | replace:'-',' ' | capitalize }}</a>{% endfor %}</div>
 <div><strong>By concern</strong>{% assign terms = 'Acne,Tan removal,Brightening,Pigmentation,Sun protection,Hydration' | split:',' %}{% render 'terms',terms:terms,routes:routes %}</div>
@@ -15,7 +15,7 @@
 <div><strong>Best sellers</strong>{% for p in collections['best-sellers'].products limit:2 %}<a class="mini" href="{{ p.url }}">{% render 'img',image:p.featured_image %}{{ p.title }} {% render 'money',value:p.price %} {% if p.compare_at_price > p.price %}<s>{% render 'money',value:p.compare_at_price %}</s>{% endif %}</a>{% endfor %}<a href="{{ n.url | default:href }}"><img src="{{ 'brand60.jpg' | asset_url }}" alt="" width="120" height="90" loading="lazy">Explore all {{ n.title | default:n }} →</a></div>
 </div></div></details>{% endfor %}
 {% if section.settings.season %}<a href="{{ section.settings.season.url }}">{{ section.settings.season.title }}</a>{% endif %}
-<a href="/pages/b2b-query">Salon & B2B</a><details><summary>More ⌄</summary><div class="mega"><div class="wrap row">{% render 'links' %}</div></div></details></nav>
+<a href="/pages/b2b-query">Salon & B2B</a><details><summary>More</summary><div class="mega"><div class="wrap row">{% render 'links' %}</div></div></details></nav>
 <dialog id="menu" class="drawer"><button data-close aria-label="Close">×</button><div class="navcopy"></div></dialog>
 <div class="mobile bottom"><a href="{{ routes.root_url }}">Home</a><button data-open="menu">Categories</button><button data-open="account">Account</button><button data-open="basket">Cart (<span data-count>{{ cart.item_count }}</span>)</button></div>
 {% schema %}

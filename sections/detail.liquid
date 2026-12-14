@@ -1,12 +1,13 @@
 {% assign c = product.metafields.custom %}{% assign v = product.selected_or_first_available_variant %}
-<div class="wrap product" data-item><nav class="tabs anchors"><a href="#details">Details</a>{% if c.benefits != blank %}<a href="#benefits">Benefits</a>{% endif %}{% if c.ingredients != blank %}<a href="#ingredients">Ingredients</a>{% endif %}{% if section.blocks.size > 0 or product.metafields.reviews.rating != blank %}<a href="#reviews">Reviews</a>{% endif %}{% if c.kits != blank %}<a href="#kits">Kits</a>{% endif %}{% if c.faqs != blank %}<a href="#faqs">FAQs</a>{% endif %}</nav>
-<div class="split" id="details">{% render 'gallery',product:product %}<div class="info"><div class="eye">{{ c.rank | escape }}</div><h1>{{ product.title }}</h1>{{ c.subtitle | escape }}
+<div class="wrap product" data-item>
+<div class="crumb"><a href="{{ routes.root_url }}">Home</a> / <a href="{{ collection.url | default:routes.all_products_collection_url }}">{{ collection.title | default:'All products' | escape }}</a> / <span>{{ product.type | default:product.title | escape }}</span></div><nav class="tabs anchors"><a href="#details">Details</a>{% if c.benefits != blank %}<a href="#benefits">Benefits</a>{% endif %}{% if c.ingredients != blank %}<a href="#ingredients">Ingredients</a>{% endif %}{% if section.blocks.size > 0 or product.metafields.reviews.rating != blank %}<a href="#reviews">Reviews</a>{% endif %}{% if c.kits != blank %}<a href="#kits">Kits</a>{% endif %}{% if c.faqs != blank %}<a href="#faqs">FAQs</a>{% endif %}{% if product.description != blank %}<a href="#overview">About</a>{% endif %}<a href="#delivery">Delivery & returns</a></nav>
+<div class="split" id="details">{% render 'gallery',product:product %}<div class="info"><div class="row info-top"><div class="eye">{{ c.rank | default:product.type | default:'Saundaryam' | escape }}</div><button data-heart="{{ product.handle }}" aria-label="Save to wishlist">{% render 'icon',name:'heart' %}</button></div><h1>{{ product.title }}</h1>{% if c.subtitle != blank %}<p>{{ c.subtitle | escape }}</p>{% endif %}
 {% if product.metafields.reviews.rating.value %}<a href="#reviews">★ {{ product.metafields.reviews.rating.value }} · {{ product.metafields.reviews.rating_count }} reviews</a>{% endif %}
 {% if c.study_note != blank and c.study != blank %}<div class="tile row">{% for s in c.study.value %}<div><h3>{{ s.title }}</h3>{{ s.body }}</div>{% endfor %}</div><small>{{ c.study_note }}</small>{% endif %}
 {% if c.sold_30 != blank %}<p>{{ c.sold_30 }} sold in the last 30 days</p>{% endif %}
 {% if c.benefits != blank %}<div class="chips" id="benefits">{% for t in c.benefits.value %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
-{% if product.variants.size > 1 %}<div class="thumbs">{% for a in product.variants %}{% if a.image %}<button data-variant="{{ a.id }}" aria-label="{{ a.title | escape }}">{% render 'img',image:a.image %}</button>{% endif %}{% endfor %}</div>{% endif %}
-{% render 'buy',p:product,v:v,qty:true %}<button data-heart="{{ product.handle }}">{% render 'icon',name:'heart' %} Wishlist</button>
+{% if product.variants.size > 1 %}<div class="options"><strong>Choose a variant</strong><div class="thumbs">{% for a in product.variants %}<button data-variant="{{ a.id }}" aria-pressed="{% if a.id == v.id %}true{% else %}false{% endif %}">{% if a.image %}{% render 'img',image:a.image %}{% endif %}<span>{{ a.title | escape }}<b>{% render 'money',value:a.price %}</b>{% unless a.available %}Sold out{% endunless %}</span></button>{% endfor %}</div></div>{% endif %}
+{% render 'buy',p:product,v:v,qty:true %}<div class="shipping-line">{% render 'icon',name:'truck' %}<span>{% if settings.delivery > 0 %}Free delivery over ₹{{ settings.delivery }}{% else %}Delivery information{% endif %}</span><a href="#delivery">Details</a></div>
 {% if c.offer != blank %}<details><summary>See offer details</summary>{{ c.offer | metafield_tag }}</details>{% endif %}{% render 'offers',cart:cart,settings:settings %}</div></div>
 {% if c.features != blank %}<h2>Why you'll love it</h2><div class="rail">{% for t in c.features.value %}<div class="tile">{% render 'img',image:t.image.value %}<h3>{{ t.title }}</h3>{{ t.body }}</div>{% endfor %}</div>{% endif %}
 {% if c.before != blank and c.after != blank %}<div class="compare">{% render 'img',image:c.before.value %}{% render 'img',image:c.after.value %}<input aria-label="Before and after" type="range" value="50"></div>{{ c.result_note }}{% endif %}
@@ -15,7 +16,7 @@
 {% if c.pair_count != blank %}{{ c.pair_count }} chose this pairing{% endif %}{% render 'bundle',picks:c.kits.value,heading:'Shop the pair',anchor:'kits',action:'Add combo' %}
 {% if c.instructions != blank %}<h2>How to use</h2>{% render 'img',image:c.how_image.value %}{{ c.instructions | metafield_tag }}{% endif %}
 {% if c.ingredients != blank %}<details id="ingredients"><summary>Ingredients</summary>{{ c.ingredients | metafield_tag }}</details>{% endif %}
-{% if product.description != blank %}<details><summary>Read more about this product</summary>{{ product.description }}</details>{% endif %}
+{% if product.description != blank %}<section id="overview" class="overview"><div class="eye">Inside the product</div><h2>About this product</h2><div class="prose">{{ product.description }}</div></section>{% endif %}
 <div class="chips">{% for t in c.trust.value %}<span>{{ t }}</span>{% endfor %}</div>
 {% render 'bundle',picks:c.boost.value,heading:'Boost your glow with',anchor:'boost',action:'Add set' %}
 {% render 'img',image:c.ratings_image.value %}
@@ -24,7 +25,7 @@
 {% if c.comparison != blank %}<h2>Why Saundaryam</h2><table><tr><th>Feature</th><th>Saundaryam</th><th>Others</th></tr>{% for r in c.comparison.value %}<tr><td>{{ r.title }}</td><td>{{ r.body }}</td><td>{{ r.other }}</td></tr>{% endfor %}</table>{% endif %}
 <div class="chips">{% for t in c.promise.value %}<span>{{ t }}</span>{% endfor %}</div>
 {% if c.additional != blank %}<details><summary>Additional information</summary>{{ c.additional | metafield_tag }}</details>{% endif %}
-<div class="mobile stickybuy"><button class="btn wide" data-sticky>Add to cart</button></div>
+<details id="delivery"><summary>Delivery & returns</summary><div class="policy-links"><a href="/pages/shipping-policy">Shipping policy ↗</a><a href="/pages/return-amp-exchange-policy">Returns & exchanges ↗</a><a href="/pages/contact">Contact support ↗</a></div></details><div class="mobile stickybuy"><button class="btn wide" data-sticky>Add to cart</button></div>
 <div data-recommend="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&section_id=related&limit=4"></div></div>
 <script type="application/ld+json">{{ product | structured_data }}</script>
 {% schema %}
