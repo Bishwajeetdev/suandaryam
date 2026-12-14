@@ -1,0 +1,19 @@
+<div class="bar"><div class="wrap row"><a href="/pages/b2b-query">Salon &amp; B2B ↗</a><span>{{ section.settings.message }}</span><div><a href="/pages/track-order">Track order</a>　<a href="/pages/faq">FAQ</a>　<a href="/pages/contact">Contact</a></div></div></div>
+{% schema %}
+{
+  "name": "Announcement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "Free shipping on orders above ₹1,000"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement"
+    }
+  ]
+}
+{% endschema %}

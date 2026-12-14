@@ -1,0 +1,1 @@
+{% form 'customer',id:uid %}<input type="hidden" name="contact[tags]" value="newsletter"><div class="flex"><input required aria-label="Email" type="email" name="contact[email]" placeholder="Email address"><button class="btn">Join now</button></div>{{ form.errors | default_errors }}{% if form.posted_successfully? %}Thank you for joining.{% endif %}{% endform %}

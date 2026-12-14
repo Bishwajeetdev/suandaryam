@@ -1,0 +1,42 @@
+<div class="wrap row mast">
+<button class="mobile" data-open="menu" aria-label="Menu">{% render 'icon',name:'menu' %}</button>
+<button class="finder" data-open="search" aria-label="Search">{% render 'icon',name:'search' %}<span>Search products & ingredients</span></button>
+<a class="logo" href="{{ routes.root_url }}">{% if settings.logo %}{% render 'img',image:settings.logo,alt:shop.name %}{% else %}<img width="42" height="42" src="{{ 'brand121.png' | asset_url }}" alt="">Saundaryam{% endif %}</a>
+<div class="actions"><button data-open="account" aria-label="Account">{% render 'icon',name:'user' %}</button><a href="/pages/wishlist" aria-label="Wishlist">{% render 'icon',name:'heart' %}</a><button data-open="basket" aria-label="Shopping bag">{% render 'icon',name:'bag' %}<sup data-count>{{ cart.item_count }}</sup></button></div></div>
+<nav class="nav wrap" aria-label="Shop">
+{% assign names = 'Best Sellers|Face & Body Care|Hair Care|Lip Care|Combos|New Launches' | split:'|' %}{% assign paths = 'best-sellers|face-body-care|hair-care|lip-care|combo|all?sort_by=created-descending' | split:'|' %}
+{% if section.settings.menu.links.size > 0 %}{% assign names = section.settings.menu.links %}{% endif %}
+{% for n in names %}{% assign href = paths[forloop.index0] | prepend:'/collections/' %}
+<details><summary>{{ n.title | default:n }} <small>⌄</small></summary><div class="mega"><div class="wrap grid">
+{% if n.links.size > 0 %}{% for group in n.links %}<div><strong>{{ group.title }}</strong>{% for l in group.links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</div>{% endfor %}
+{% else %}<div><strong>By type</strong>{% assign types = 'face-cream,face-mask,face-moisturizer,face-pack,face-scrub,face-wash,facial-kit,toner,eye-brow,skin-care,body-polishing-kit,wax' %}{% if n == 'Hair Care' %}{% assign types = 'hair-mask,hair-shampoo,hair-spa,hair-tonic' %}{% elsif n == 'Lip Care' %}{% assign types = 'lip-moisturizer,lip-scrub' %}{% endif %}{% assign types = types | split:',' %}{% for t in types %}<a href="/collections/{{ t }}">{{ t | replace:'-',' ' | capitalize }}</a>{% endfor %}</div>
+<div><strong>By concern</strong>{% assign terms = 'Acne,Tan removal,Brightening,Pigmentation,Sun protection,Hydration' | split:',' %}{% render 'terms',terms:terms %}</div>
+<div><strong>By ingredient</strong>{% assign terms = 'Salicylic acid,Niacinamide,Rice water,Glutathione,Kojic acid,Hyaluronic acid' | split:',' %}{% render 'terms',terms:terms %}</div>{% endif %}
+<div><strong>Best sellers</strong>{% for p in collections['best-sellers'].products limit:2 %}<a class="mini" href="{{ p.url }}">{% render 'img',image:p.featured_image %}{{ p.title }} {% render 'money',value:p.price %} {% if p.compare_at_price > p.price %}<s>{% render 'money',value:p.compare_at_price %}</s>{% endif %}</a>{% endfor %}<a href="{{ n.url | default:href }}"><img src="{{ 'brand60.jpg' | asset_url }}" alt="" width="120" height="90" loading="lazy">Explore all {{ n.title | default:n }} →</a></div>
+</div></div></details>{% endfor %}
+{% if section.settings.season %}<a href="{{ section.settings.season.url }}">{{ section.settings.season.title }}</a>{% endif %}
+<a href="/pages/b2b-query">Salon & B2B</a><details><summary>More ⌄</summary><div class="mega"><div class="wrap row">{% render 'links' %}</div></div></details></nav>
+<dialog id="menu" class="drawer"><button data-close aria-label="Close">×</button><div class="navcopy"></div></dialog>
+<div class="mobile bottom"><a href="/">Home</a><button data-open="menu">Categories</button><button data-open="account">Account</button><button data-open="basket">Cart (<span data-count>{{ cart.item_count }}</span>)</button></div>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+      "type": "collection",
+      "id": "season",
+      "label": "Season"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

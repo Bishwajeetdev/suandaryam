@@ -1,0 +1,6 @@
+{% assign v = p.selected_or_first_available_variant %}<article class="card{% unless p.available %} sold{% endunless %}" data-item>
+<div class="photo"><a href="{{ p.url }}">{% render 'img',image:p.featured_image,alt:p.title %}</a><button data-heart="{{ p.handle }}" aria-label="Save {{ p.title | escape }}">{% render 'icon',name:'heart' %}</button>
+{% if p.available == false %}<small>Sold out</small>{% elsif p.metafields.custom.badge != blank %}<small>{{ p.metafields.custom.badge }}</small>{% elsif v.compare_at_price > v.price %}<small>Sale</small>{% endif %}
+<button data-quick="{{ p.url }}" class="view">Quick view</button></div>
+{% if p.metafields.reviews.rating.value %}<span>★ {{ p.metafields.reviews.rating.value }} ({{ p.metafields.reviews.rating_count }})</span>{% endif %}
+<a class="title" href="{{ p.url }}">{{ p.title }}</a>{% render 'buy',p:p,v:v,mini:true,qty:qty %}</article>

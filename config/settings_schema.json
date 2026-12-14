@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Palette",
+    "settings": [
+      {
+        "type": "color",
+        "id": "primary",
+        "label": "Primary",
+        "default": "#2D5016"
+      },
+      {
+        "type": "color",
+        "id": "deep",
+        "label": "Deep",
+        "default": "#1F3D14"
+      },
+      {
+        "type": "color",
+        "id": "sage",
+        "label": "Sage",
+        "default": "#DCE6D0"
+      },
+      {
+        "type": "color",
+        "id": "mist",
+        "label": "Mist",
+        "default": "#EEF3E6"
+      },
+      {
+        "type": "color",
+        "id": "cream",
+        "label": "Cream",
+        "default": "#F7F7F0"
+      },
+      {
+        "type": "color",
+        "id": "leaf",
+        "label": "Leaf",
+        "default": "#6B8F4E"
+      },
+      {
+        "type": "color",
+        "id": "ink",
+        "label": "Ink",
+        "default": "#1F2A1B"
+      },
+      {
+        "type": "color",
+        "id": "line",
+        "label": "Line",
+        "default": "#E3E8DA"
+      },
+      {
+        "type": "select",
+        "id": "buttons",
+        "label": "Buttons",
+        "options": [
+          {
+            "value": "soft",
+            "label": "Soft"
+          },
+          {
+            "value": "pill",
+            "label": "Pill"
+          }
+        ],
+        "default": "soft"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      }
+    ]
+  },
+  {
+    "name": "Shopping",
+    "settings": [
+      {
+        "type": "text",
+        "id": "top_searches",
+        "label": "Top searches",
+        "default": "Face wash,Hair tonic,Facial kit,Lip scrub,Vitamin C"
+      },
+      {
+        "type": "number",
+        "id": "delivery",
+        "label": "Delivery",
+        "default": 1000
+      },
+      {
+        "type": "collection",
+        "id": "upsell",
+        "label": "Upsell"
+      },
+      {
+        "type": "url",
+        "id": "tracking",
+        "label": "Tracking"
+      },
+      {
+        "type": "url",
+        "id": "download",
+        "label": "Download"
+      },
+      {
+        "type": "checkbox",
+        "id": "early",
+        "label": "Early",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "delay",
+        "label": "Delay",
+        "default": 15
+      },
+      {
+        "type": "checkbox",
+        "id": "vote",
+        "label": "Vote",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "vote_question",
+        "label": "Vote question"
+      },
+      {
+        "type": "text",
+        "id": "vote_choices",
+        "label": "Vote choices"
+      },
+      {
+        "type": "url",
+        "id": "instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "offer_1",
+        "label": "Offer 1"
+      },
+      {
+        "type": "number",
+        "id": "quantity_1",
+        "label": "Quantity 1",
+        "default": 2
+      },
+      {
+        "type": "collection",
+        "id": "eligible_1",
+        "label": "Eligible 1"
+      },
+      {
+        "type": "text",
+        "id": "offer_2",
+        "label": "Offer 2"
+      },
+      {
+        "type": "number",
+        "id": "quantity_2",
+        "label": "Quantity 2",
+        "default": 4
+      },
+      {
+        "type": "collection",
+        "id": "eligible_2",
+        "label": "Eligible 2"
+      },
+      {
+        "type": "text",
+        "id": "offer_3",
+        "label": "Offer 3"
+      },
+      {
+        "type": "number",
+        "id": "quantity_3",
+        "label": "Quantity 3",
+        "default": 6
+      },
+      {
+        "type": "collection",
+        "id": "eligible_3",
+        "label": "Eligible 3"
+      }
+    ]
+  }
+]

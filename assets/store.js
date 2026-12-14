@@ -1,0 +1,57 @@
+const $=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>Array.from(e.querySelectorAll(s)),root=document.body.dataset.root, money=n=>'₹'+(n/100).toLocaleString('en-IN'), safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const open=id=>{let d=document.getElementById(id);if(!d.open)d.showModal();return d}
+function warn(msg){let t=$('#toast');($('dialog[open]:last-of-type')||all('dialog[open]').at(-1)||document.body).append(t);t.textContent=msg;clearTimeout(t.timer);t.timer=setTimeout(()=>t.textContent='',3500)}
+async function api(path,data){let r=await fetch(root+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});let j=await r.json();if(!r.ok)throw Error(j.description||'Please try again');return j}
+async function cart(path,data,now=false){
+ let note=$('#basket textarea')?.value
+ let r=await api('cart/'+path+'.js',{...data,sections:'bag'})
+ if(now){location.assign(root+'checkout');return}
+ let markup=r.sections?.bag||await fetch(root+'cart?section_id=bag').then(r=>r.text())
+ for(let m of all('#basket .mount,.cartpage')){m.innerHTML=markup;if(note&&$('textarea',m))$('textarea',m).value=note}
+ for(let n of all('[data-count]'))n.textContent=$('#basket [data-size]').dataset.size
+ if($('#quick').open)$('#quick').close()
+ open('basket');hearts()
+ if(data.discount)warn(r.discount_codes?.some(d=>d.applicable)?'Code accepted · '+money(r.total_discount)+' total savings':'Check code and eligibility')
+}
+const stored=()=>JSON.parse(localStorage.getItem('sau-love')||'[]')
+function hearts(){for(let h of all('[data-heart]'))h.setAttribute('aria-pressed',stored().includes(h.dataset.heart))}
+hearts()
+$('.navcopy').innerHTML=$('.nav').innerHTML
+addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>15))
+function closeMenus(except){all('.nav details[open]').forEach(d=>{if(d!==except)d.open=false})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()})
+document.addEventListener('change',e=>{
+ let s=e.target;if(!s.matches('.buy select'))return
+ let f=s.form,v=s.selectedOptions[0].dataset,sold=v.stock!=='true'
+ $('[data-price]',f).textContent=money(v.price);$('[data-mrp]',f).textContent=+v.mrp>+v.price?money(v.mrp):'';$('[data-off]',f).textContent=+v.mrp>+v.price?Math.floor(100-100*v.price/v.mrp)+'% off':''
+ all('[data-add],[name=now]',f).forEach(b=>b.hidden=sold);$('[data-notify]',f).hidden=!sold
+ if(v.img){let box=f.closest('[data-item]');let slide=$('[data-media="'+v.img+'"]',box);if(slide)slide.parentNode.scrollLeft=slide.offsetLeft;else if(v.url&&$('.photo img',box)){let img=$('.photo img',box);img.removeAttribute('srcset');img.src=v.url}}
+})
+document.addEventListener('submit',async e=>{
+ if(!e.target.matches('.buy'))return;e.preventDefault();let f=e.target,b=e.submitter;b.disabled=true
+ try{await cart('add',{items:[{id:Number(f.elements.id.value),quantity:Number(f.elements.quantity?.value||1)}]},b.name==='now')}catch(err){warn(err.message)}finally{b.disabled=false}
+})
+document.addEventListener('click',async e=>{
+ closeMenus(e.target.closest('.nav details'))
+ let b=e.target.closest('button,dialog');if(!b)return;let d=b.dataset
+ try{
+ if(d.open){open(d.open);if(d.open==='search')$('#search input').focus()}
+ if(d.close!=null||e.target===b&&b.tagName==='DIALOG'&&e.clientX<b.getBoundingClientRect().left)b.closest('dialog').close()
+ if(d.heart){let a=stored();if(a.includes(d.heart)){a=a.filter(x=>x!==d.heart);b.closest('#saved .card')?.remove()}else a.push(d.heart);localStorage.setItem('sau-love',JSON.stringify(a));hearts()}
+ if(d.step){let q=$('input',b.parentNode);q.value=Math.max(1,+q.value+Number(d.step))}
+ if(d.notify){open('notify');$('#Stock [type=hidden][name="contact[body]"]').value='Restock request: '+d.notify+' variant '+b.form.elements.id.value}
+ if(d.change)await cart('change',{id:b.parentNode.dataset.key,quantity:+d.change})
+ if(d.code!=null)await cart('update',{discount:b.form.elements.discount.value,note:b.form.elements.note.value})
+ if(d.quick){let m=$('.mount',open('quick'));m.textContent='Loading…';m.innerHTML=await section(d.quick,'quick');hearts()}
+ if(d.zoom){let m=$('.mount',open('zoom'));m.replaceChildren(new Image());m.firstChild.src=d.zoom;m.firstChild.alt=b.querySelector('img').alt}
+ if(d.group){b.disabled=true;await cart('add',{items:d.group.split(',').filter(Boolean).map(id=>({id:+id,quantity:1}))})}
+ }catch(err){warn(err.message)}finally{b.disabled=false}
+})
+async function section(url,id){let u=new URL(url,location.href);u.searchParams.set('section_id',id);let r=await fetch(u);if(!r.ok)throw Error('Unable to load. Please retry.');return r.text()}
+let timer,seq=0,input=$('#search input'),terms=all('#search .chips a')
+setInterval(()=>{if(terms.length)input.placeholder='Search for '+terms[seq++%terms.length].textContent},2400)
+input.oninput=()=>{clearTimeout(timer);let q=input.value.trim(),m=$('#results');m.replaceChildren();if(q)timer=setTimeout(async()=>{
+ try{let {resources:{results:r}}=await api('search/suggest.json?resources[type]=product,collection,page&q='+encodeURIComponent(q));if(q!==input.value.trim())return
+ m.innerHTML=[...r.products,...r.collections,...r.pages].map(x=>'<a class="mini" href="'+safe(x.url)+'">'+(x.image?'<img alt="" src="'+safe(x.image)+'">':'')+safe(x.title)+(x.price?' · '+money(x.price*100):'')+'</a>').join('')||'No matches'
+ }catch{m.textContent='Press Search for full results.'}},250)}
+if($('#saved')){let a=stored();$('#saved').innerHTML=a.length?(await Promise.all(a.map(h=>section(root+'products/'+encodeURIComponent(h),'single').catch(()=>'')))).join(''):'Your wishlist is empty.';hearts()}

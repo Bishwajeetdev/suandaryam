@@ -1,0 +1,37 @@
+{
+  "current": {
+    "primary": "#2D5016",
+    "deep": "#1F3D14",
+    "sage": "#DCE6D0",
+    "mist": "#EEF3E6",
+    "cream": "#F7F7F0",
+    "leaf": "#6B8F4E",
+    "ink": "#1F2A1B",
+    "line": "#E3E8DA",
+    "buttons": "soft"
+  },
+  "presets": {
+    "Forest": {
+      "primary": "#2D5016",
+      "deep": "#1F3D14",
+      "sage": "#DCE6D0",
+      "mist": "#EEF3E6",
+      "cream": "#F7F7F0",
+      "leaf": "#6B8F4E",
+      "ink": "#1F2A1B",
+      "line": "#E3E8DA",
+      "buttons": "soft"
+    },
+    "Teal": {
+      "primary": "#0E6B66",
+      "deep": "#0B4F4B",
+      "sage": "#E4F2EF",
+      "mist": "#F3FAF8",
+      "cream": "#F7FCFB",
+      "leaf": "#3FA79D",
+      "ink": "#12302E",
+      "line": "#D6EAE7",
+      "buttons": "pill"
+    }
+  }
+}
