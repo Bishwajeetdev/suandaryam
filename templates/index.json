@@ -2,53 +2,65 @@
   "sections": {
     "hero": {
       "type": "hero",
-      "settings": {},
       "blocks": {
-        "b0": {
-          "type": "slide",
+        "kit": {
+          "type": "banner",
           "settings": {
-            "eye": "The daily ritual",
-            "title": "Beauty, rooted",
-            "accent": "in nature.",
-            "body": "Discover skin, hair and body care made for the rhythm of your everyday.",
-            "label": "Explore skincare",
-            "link": "/collections/skin-care",
-            "asset": "brand4.jpg",
-            "watch": true
+            "asset": "kit",
+            "label": "Complete Care – Professional Facial Kit",
+            "link": "/products/saundaryam-professional-skin-care-treatment-facial-kit"
           }
         },
-        "b1": {
-          "type": "slide",
+        "serum": {
+          "type": "banner",
           "settings": {
-            "eye": "Hair care",
-            "title": "From root",
-            "accent": "to ritual.",
-            "body": "Explore tonics, shampoos and masks for your hair routine.",
-            "label": "Shop hair care",
-            "link": "/collections/hair-care",
-            "asset": "brand22.jpg",
-            "watch": false
+            "asset": "serum",
+            "label": "Glow – Vitamin C Facial Serum",
+            "link": "/products/vitamin-c-facial-serum-brightening-hydrating-glow-serum"
           }
         },
-        "b2": {
-          "type": "slide",
+        "roots": {
+          "type": "banner",
           "settings": {
-            "eye": "The pair edit",
-            "title": "Two steps,",
-            "accent": "one ritual.",
-            "body": "Explore face wash and sun gel pairings.",
-            "label": "Discover combos",
-            "link": "/collections/combo",
-            "asset": "brand60.jpg",
-            "watch": false
+            "asset": "roots",
+            "label": "Root Care – Rosemary and Methi Dana Hair Tonic",
+            "link": "/products/korean-elixir-rosemary-hair-tonic"
+          }
+        },
+        "scrub": {
+          "type": "banner",
+          "settings": {
+            "asset": "scrub",
+            "label": "Tan Gone, Glow On – Glow Renew Scrub",
+            "link": "/products/glow-renew-scrub-100g"
+          }
+        },
+        "gift": {
+          "type": "banner",
+          "settings": {
+            "asset": "gift",
+            "label": "Gift the Glow – Facial Kits",
+            "link": "/collections/facial-kit"
+          }
+        },
+        "care": {
+          "type": "banner",
+          "settings": {
+            "asset": "care",
+            "label": "Shop by skin and hair concern",
+            "link": "/collections/all"
           }
         }
       },
       "block_order": [
-        "b0",
-        "b1",
-        "b2"
-      ]
+        "kit",
+        "serum",
+        "roots",
+        "scrub",
+        "gift",
+        "care"
+      ],
+      "settings": {}
     },
     "trust": {
       "type": "trust",

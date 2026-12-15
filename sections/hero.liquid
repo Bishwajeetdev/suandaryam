@@ -1,77 +1,138 @@
-<div class="hero" role="region" aria-label="Featured collections" data-slider>{% for b in section.blocks %}{% assign s = b.settings %}<div class="slide" {{ b.shopify_attributes }} {% unless forloop.first %}hidden{% endunless %}>
-<picture {% unless s.image %}style="--back:url({{ s.asset | asset_url }})"{% endunless %}>{% if s.image == blank and s.mobile == blank %}{% if s.asset == 'brand4.jpg' or s.asset == 'brand22.jpg' or s.asset == 'brand60.jpg' %}<source media="(max-width:680px)" srcset="{{ s.asset | replace:'.jpg','-small.webp' | asset_url }}">{% endif %}{% endif %}{% if s.mobile %}<source media="(max-width:680px)" srcset="{{ s.mobile | image_url:width:800 }}">{% endif %}{% if s.image %}{% render 'img',image:s.image,sizes:'60vw',loading:'eager' %}{% else %}<img decoding="async" width="1100" height="1100" src="{{ s.asset | asset_url }}" alt="{{ s.label | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>{% endif %}</picture>
-<div class="wrap"><div class="copy"><div class="eye"><i></i>{{ s.eye }}</div><h1>{{ s.title }}<br><em>{{ s.accent }}</em></h1><p>{{ s.body }}</p><div class="flex"><a class="btn" href="{{ s.link }}">{{ s.label }} <span>→</span></a>{% if s.watch %}<button data-open="film" class="watch"><span>▷</span> Watch video</button>{% endif %}</div></div></div></div>{% endfor %}
-<div class="dots">{% for b in section.blocks %}<button data-dot="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}" aria-pressed="{{ forloop.first }}"></button>{% endfor %}<button data-pause aria-label="Pause slideshow">Ⅱ</button></div>
-<dialog id="film" aria-label="Toner video"><button data-close>Close ×</button><video controls playsinline preload="none" src="{{ 'toner.mp4' | asset_url }}"></video></dialog></div>
+<div class="campaign" role="region" aria-label="Featured products" data-slider>
+<div class="campaign-stage">
+{% for b in section.blocks %}
+{% assign s = b.settings %}
+{% assign wide = s.asset | append: '-wide.webp' | asset_url %}
+{% assign phone = s.asset | append: '-phone.webp' | asset_url %}
+{% if s.image != blank %}{% assign wide = s.image | image_url: width: 2560 %}{% endif %}
+{% if s.mobile != blank %}{% assign phone = s.mobile | image_url: width: 1080 %}{% endif %}
+<a class="campaign-item{% if forloop.first %} current{% endif %}" href="{{ s.link | default: routes.all_products_collection_url }}" {{ b.shopify_attributes }} {% unless forloop.first %}hidden{% endunless %}>
+<picture><source media="(max-width:749px) and (orientation:portrait)" srcset="{{ phone }}"><img width="2560" height="1000" src="{{ wide }}" alt="{{ s.label | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}fetchpriority="low"{% endif %}></picture>
+</a>
+{% endfor %}
+</div>
+<div class="campaign-nav"{% if section.blocks.size < 2 %} hidden{% endif %}>
+{% for b in section.blocks %}<button data-dot="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }} – {{ b.settings.label | escape }}" aria-pressed="{{ forloop.first }}"></button>{% endfor %}
+<button data-pause aria-label="Pause slideshow">Ⅱ</button></div></div>
 {% schema %}
 {
-  "name": "Hero",
-  "settings": [],
-  "presets": [
-    {
-      "name": "Hero"
-    }
-  ],
+  "name": "Campaign slideshow",
+  "settings": [], "max_blocks": 10,
   "blocks": [
     {
-      "type": "slide",
-      "name": "Slide",
+      "type": "banner",
+      "name": "Banner",
       "settings": [
         {
-          "type": "text",
-          "id": "eye",
-          "label": "Eye"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Title"
-        },
-        {
-          "type": "text",
-          "id": "accent",
-          "label": "Accent"
-        },
-        {
-          "type": "text",
-          "id": "body",
-          "label": "Body"
-        },
-        {
-          "type": "text",
-          "id": "label",
-          "label": "Label"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Link"
+          "type": "select",
+          "id": "asset",
+          "label": "Included artwork",
+          "options": [
+            {
+              "value": "kit",
+              "label": "Complete Care – Professional Facial Kit"
+            },
+            {
+              "value": "serum",
+              "label": "Glow – Vitamin C Facial Serum"
+            },
+            {
+              "value": "roots",
+              "label": "Root Care – Rosemary and Methi Dana Hair Tonic"
+            },
+            {
+              "value": "scrub",
+              "label": "Tan Gone, Glow On – Glow Renew Scrub"
+            },
+            {
+              "value": "gift",
+              "label": "Gift the Glow – Facial Kits"
+            },
+            {
+              "value": "care",
+              "label": "Shop by skin and hair concern"
+            }
+          ],
+          "default": "kit"
         },
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Image"
+          "label": "Desktop override"
         },
         {
           "type": "image_picker",
           "id": "mobile",
-          "label": "Mobile"
+          "label": "Phone override"
         },
         {
           "type": "text",
-          "id": "asset",
-          "label": "Asset",
-          "default": "brand4.jpg"
+          "id": "label",
+          "label": "Accessible description"
         },
         {
-          "type": "checkbox",
-          "id": "watch",
-          "label": "Watch",
-          "default": false
+          "type": "url",
+          "id": "link",
+          "label": "Destination"
         }
       ]
     }
   ],
-  "max_blocks": 4
+  "presets": [
+    {
+      "name": "Campaign slideshow",
+      "blocks": [
+        {
+          "type": "banner",
+          "settings": {
+            "asset": "kit",
+            "label": "Complete Care – Professional Facial Kit",
+            "link": "/products/saundaryam-professional-skin-care-treatment-facial-kit"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "asset": "serum",
+            "label": "Glow – Vitamin C Facial Serum",
+            "link": "/products/vitamin-c-facial-serum-brightening-hydrating-glow-serum"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "asset": "roots",
+            "label": "Root Care – Rosemary and Methi Dana Hair Tonic",
+            "link": "/products/korean-elixir-rosemary-hair-tonic"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "asset": "scrub",
+            "label": "Tan Gone, Glow On – Glow Renew Scrub",
+            "link": "/products/glow-renew-scrub-100g"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "asset": "gift",
+            "label": "Gift the Glow – Facial Kits",
+            "link": "/collections/facial-kit"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "asset": "care",
+            "label": "Shop by skin and hair concern",
+            "link": "/collections/all"
+          }
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}
+

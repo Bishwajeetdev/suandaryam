@@ -529,3 +529,16 @@ dialog [data-close]{border:1px solid var(--line);line-height:1.1;padding:7px}
 }
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
+
+.campaign-stage{position:relative;width:100%;height:39.0625vw;max-height:calc(100vh - var(--reserved-height,225px));max-height:calc(100svh - var(--reserved-height,225px));overflow:hidden;background:#f9e6d7}
+.campaign-item{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .65s}
+.campaign-item.current{opacity:1;pointer-events:auto;z-index:1}
+.campaign-item picture,.campaign-item img{display:block;width:100%;height:100%;object-fit:contain;position:relative}
+
+.campaign-nav:not([hidden]){display:flex;align-items:center;justify-content:center;height:46px;color:#14483d}
+.campaign-nav button{width:30px;height:42px;display:grid;place-items:center;background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.campaign-nav [data-dot]:before{content:'';width:7px;height:7px;border-radius:10px;background:currentColor;opacity:.32}
+.campaign-nav [aria-pressed=true]:before{width:22px;opacity:1}
+.wrap.services.trust{margin-top:0!important}
+@media(max-width:749px) and (orientation:portrait){.campaign-stage{height:125vw}}.campaign-item .campaign-fill{display:block;position:absolute;inset:0;filter:blur(14px);transform:scale(1.14)}.campaign-fill img{object-fit:cover}
+@media(prefers-reduced-motion:reduce){.campaign-item{transition:none}}

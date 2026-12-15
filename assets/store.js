@@ -58,16 +58,16 @@ if($('#saved')){let a=stored();$('#saved').innerHTML=a.length?(await Promise.all
 
 function setupHero(s){
  if(s.classList.contains('ready'))return
- const slides=all('.slide',s),dots=all('[data-dot]',s),control=$('[data-pause]',s),motion=matchMedia('(prefers-reduced-motion:reduce)')
+ const slides=all('.campaign-item',s),dots=all('[data-dot]',s),control=$('[data-pause]',s),motion=matchMedia('(prefers-reduced-motion:reduce)')
  if(!slides.length)return
- let index=0,paused=motion.matches,timer,start,ticking=false
+ let index=0,paused=motion.matches,timer,start
  const schedule=()=>{
   clearTimeout(timer)
   if(!paused&&slides.length>1&&s.isConnected)timer=setTimeout(()=>{
    if(!s.isConnected)return
-   if(!document.hidden&&!s.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&s.matches(':hover'))&&!$('dialog[open]'))go(index+1)
+   if(!document.hidden&&!s.querySelector('.campaign-item:focus-visible')&&!$('dialog[open]'))go(index+1)
    else schedule()
-  },7500)
+  },6000)
  }
  function go(n){
   index=(n+slides.length)%slides.length
@@ -80,13 +80,6 @@ function setupHero(s){
   })
   schedule()
  }
- function update(){
-  ticking=false
-  const rect={height:s.offsetHeight}
-  const depth=motion.matches?0:Math.min(1,Math.max(0,scrollY/Math.max(rect.height,1)))*Math.min(13,rect.height*.018)
-  s.style.setProperty('--depth',depth.toFixed(2)+'px')
- }
- function scroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
  function pause(value){
   paused=value;control.textContent=paused?'▷':'Ⅱ'
   control.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')
@@ -105,19 +98,28 @@ function setupHero(s){
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.6)go(index+(dx<0?1:-1))
   start=null
  },{passive:true})
- window.addEventListener("store:home",()=>{schedule();update()})
- const preference=()=>{pause(motion.matches);update()}
- motion.addEventListener('change',preference)
- window.addEventListener('scroll',scroll,{passive:true})
- const observer=new IntersectionObserver(entries=>{
-  if(entries[0].isIntersecting){window.addEventListener('scroll',scroll);scroll()}
-  else window.removeEventListener('scroll',scroll)
+ slides.forEach(item=>{
+  const backdrop=item.querySelector('picture').cloneNode(true)
+  backdrop.className='campaign-fill'
+  backdrop.setAttribute('aria-hidden','true')
+  item.prepend(backdrop)
  })
- observer.observe(s)
- $('dialog',s).onclose=()=>$('video',s).pause()
+ // Reserve space for both navigation bars and the slideshow controls.
+ const fitHero=()=>{
+  const bars=[...document.querySelectorAll('.bar,.mast,.nav,.bottom'),s.querySelector('.campaign-nav')]
+  const height=bars.reduce((sum,el)=>sum+(el?.getBoundingClientRect().height||0),0)
+  s.style.setProperty('--reserved-height',Math.ceil(height)+2+'px')
+ }
+ const sizeObserver=new ResizeObserver(fitHero)
+ document.querySelectorAll('.bar,.mast,.nav,.bottom').forEach(el=>sizeObserver.observe(el))
+ sizeObserver.observe(s.querySelector('.campaign-nav'))
+ fitHero()
+ window.addEventListener('store:home',schedule)
+ const preference=()=>pause(motion.matches)
+ motion.addEventListener('change',preference)
  s.classList.add('ready');go(0);preference()
- s.addEventListener('shopify:block:select',e=>{let k=slides.indexOf(e.target.closest('.slide'));if(k>=0){go(k);pause(true)}})
- s.closest('.shopify-section')?.addEventListener('shopify:section:unload',()=>{clearTimeout(timer);observer.disconnect();window.removeEventListener('scroll',scroll);motion.removeEventListener('change',preference)})
+ s.addEventListener('shopify:block:select',e=>{let k=slides.indexOf(e.target.closest('.campaign-item'));if(k>=0){go(k);pause(true)}})
+ s.closest('.shopify-section')?.addEventListener('shopify:section:unload',()=>{sizeObserver.disconnect();clearTimeout(timer);window.removeEventListener('store:home',schedule);motion.removeEventListener('change',preference)})
 }
 all('[data-slider]').forEach(setupHero)
 document.addEventListener('shopify:section:load',e=>all('[data-slider]',e.target).forEach(setupHero))
