@@ -58,16 +58,16 @@ if($('#saved')){let a=stored();$('#saved').innerHTML=a.length?(await Promise.all
 
 function setupHero(s){
  if(s.classList.contains('ready'))return
- const slides=all('.campaign-item',s),dots=all('[data-dot]',s),control=$('[data-pause]',s),motion=matchMedia('(prefers-reduced-motion:reduce)')
+ const slides=all('.campaign-item',s),dots=all('[data-dot]',s),control=$('[data-pause]',s)
  if(!slides.length)return
- let index=0,paused=motion.matches,timer,start
+ let index=0,paused=false,timer,start
  const schedule=()=>{
   clearTimeout(timer)
   if(!paused&&slides.length>1&&s.isConnected)timer=setTimeout(()=>{
    if(!s.isConnected)return
    if(!document.hidden&&!s.querySelector('.campaign-item:focus-visible')&&!$('dialog[open]'))go(index+1)
    else schedule()
-  },6000)
+  },4000)
  }
  function go(n){
   index=(n+slides.length)%slides.length
@@ -115,11 +115,9 @@ function setupHero(s){
  sizeObserver.observe(s.querySelector('.campaign-nav'))
  fitHero()
  window.addEventListener('store:home',schedule)
- const preference=()=>pause(motion.matches)
- motion.addEventListener('change',preference)
- s.classList.add('ready');go(0);preference()
+ s.classList.add('ready');go(0)
  s.addEventListener('shopify:block:select',e=>{let k=slides.indexOf(e.target.closest('.campaign-item'));if(k>=0){go(k);pause(true)}})
- s.closest('.shopify-section')?.addEventListener('shopify:section:unload',()=>{sizeObserver.disconnect();clearTimeout(timer);window.removeEventListener('store:home',schedule);motion.removeEventListener('change',preference)})
+ s.closest('.shopify-section')?.addEventListener('shopify:section:unload',()=>{sizeObserver.disconnect();clearTimeout(timer);window.removeEventListener('store:home',schedule)})
 }
 all('[data-slider]').forEach(setupHero)
 document.addEventListener('shopify:section:load',e=>all('[data-slider]',e.target).forEach(setupHero))
